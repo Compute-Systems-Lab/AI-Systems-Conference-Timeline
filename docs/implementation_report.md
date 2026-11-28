@@ -1,8 +1,8 @@
 # Implementation & Validation Report
 
 **Project:** AI Systems Conference Timeline  
-**Repository:** https://github.com/Tng20042005/AI-Systems-Conference-Timeline.git (`main`)  
-**Target GitHub Pages URL:** https://tng20042005.github.io/AI-Systems-Conference-Timeline/  
+**Repository:** https://github.com/Compute-Systems-Lab/AI-Systems-Conference-Timeline (pushed via `Tng20042005/AI-Systems-Conference-Timeline.git`, `main`)  
+**Target GitHub Pages URL:** https://compute-systems-lab.github.io/AI-Systems-Conference-Timeline/ (note: GitHub reported the repository moved from `Tng20042005` to `Compute-Systems-Lab`)  
 **Date:** 2026-11-29  
 
 ---
@@ -42,7 +42,7 @@ Executed in `/home/gnut_2004/Documents/Papers/AI-Systems-Conference-Timeline`:
 
 ---
 
-## 3. GitHub Pages Deployment Configuration
+## 3. GitHub Pages Deployment Configuration & Status
 
 - Vite `base` set to `'/AI-Systems-Conference-Timeline/'` in `vite.config.ts`.
 - GitHub Actions workflow `.github/workflows/deploy.yml` configured to run on every push to `main`:
@@ -50,3 +50,7 @@ Executed in `/home/gnut_2004/Documents/Papers/AI-Systems-Conference-Timeline`:
   2. `npm run typecheck && npm test`
   3. `npm run build` (automatically copies root `ConferenceTimeline.md` into `dist/`)
   4. `actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`
+- **Observed Workflow Run (`#46169054157`)**:
+  - `Checkout repository`, `Setup Node.js`, `Install dependencies`, `Typecheck and test`, and `Build production bundle` all **succeeded**.
+  - `Setup GitHub Pages` (`actions/configure-pages@v5`) **failed** because GitHub Pages has not yet been enabled in repository **Settings → Pages** (or the `GITHUB_TOKEN` lacks Pages-enablement permission on the `Compute-Systems-Lab` organization repository).
+  - **Action Required by Repo Admin**: Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** on `Compute-Systems-Lab/AI-Systems-Conference-Timeline`, then re-run the workflow.
