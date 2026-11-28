@@ -1,0 +1,111 @@
+name: Update Conference Deadlines
+
+on:
+  schedule:
+    # Run daily at 02:00 UTC (09:00 GMT+7); the persistent 72-hour gate below
+    # executes discovery every 3 days cleanly across all month lengths.
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Bypass 72-hour gate and run discovery immediately'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: ai-systems-conference-deadlines-updater
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.gate.outputs.should_run }}
+      data_changed: ${{ steps.commit_push.outputs.data_changed }}
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Restore 72-hour gate state
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/update-gate.json
+          key: update-gate-${{ github.run_id }}
+          restore-keys: |
+            update-gate-
+
+      - name: Evaluate 72-hour update gate
+        id: gate
+        env:
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.force != false && 'true' || 'false' }}
+        run: node scripts/check-update-gate.mjs
+
+      - name: Save 72-hour gate state
+        if: steps.gate.outputs.should_run == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/update-gate.json
+          key: update-gate-${{ github.run_id }}
+
+      - name: Install dependencies
+        if: steps.gate.outputs.should_run == 'true'
+        run: npm ci
+
+      - name: Run conference discovery and CFP verification
+        if: steps.gate.outputs.should_run == 'true'
+        run: npm run discover
+
+      - name: Detect meaningful data changes
+        id: detect
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          if git diff --quiet -- ConferenceTimeline.md src/data/cfpDatabase.ts data/discovery-state.json; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "No meaningful conference data changes detected."
+          else
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- ConferenceTimeline.md src/data/cfpDatabase.ts data/discovery-state.json
+          fi
+
+      - name: Validate updated data before committing (preserves last working site on failure)
+        if: steps.gate.outputs.should_run == 'true' && steps.detect.outputs.has_changes == 'true'
+        run: npm run lint && npm run typecheck && npm test && npm run build
+
+      - name: Commit and push validated updates to main
+        id: commit_push
+        if: steps.gate.outputs.should_run == 'true' && steps.detect.outputs.has_changes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ConferenceTimeline.md src/data/cfpDatabase.ts data/discovery-state.json
+          if git diff --cached --quiet; then
+            echo "data_changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(data): automated conference deadline discovery & CFP verification"
+            git push origin main
+            echo "data_changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Explicitly invoke deploy.yml via workflow_call whenever data changed on main,
+  # avoiding GITHUB_TOKEN's recursive push-trigger restriction while never
+  # deploying on unchanged runs.
+  deploy:
+    needs: update
+    if: needs.update.outputs.data_changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

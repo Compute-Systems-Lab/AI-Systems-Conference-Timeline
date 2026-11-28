@@ -291,7 +291,19 @@ function buildDeadline(
   const verifiedOriginal =
     kind === 'abstract' ? entry?.verifiedAbstractOriginal : entry?.verifiedPaperOriginal;
 
-  if (verifiedOriginal) {
+  const verifiedMatchesRowMonth = (() => {
+    if (!verifiedOriginal) return false;
+    if (!parsedDate) return true;
+    const rowMs = Date.UTC(parsedDate.year, parsedDate.month - 1, parsedDate.day);
+    const verMs = Date.UTC(
+      verifiedOriginal.year,
+      verifiedOriginal.month - 1,
+      verifiedOriginal.day,
+    );
+    return Math.abs(rowMs - verMs) <= 45 * 86_400_000;
+  })();
+
+  if (verifiedOriginal && verifiedMatchesRowMonth) {
     return buildDeadlineFromOriginal({
       year: verifiedOriginal.year,
       month: verifiedOriginal.month,
@@ -468,7 +480,11 @@ export function parseConferenceMarkdown(markdown: string): ParsedTimelineResult 
           ? cells[subTypeIdx].text.trim()
           : null;
 
-      const key = slugify(name);
+      const baseSlug = slugify(name);
+      const paperMonthKey = paperDeadline.gmt7Iso
+        ? paperDeadline.gmt7Iso.slice(0, 7)
+        : 'tbd';
+      const key = `${baseSlug}::${paperMonthKey}`;
       const existing = byKey.get(key);
 
       if (existing) {
@@ -508,7 +524,7 @@ export function parseConferenceMarkdown(markdown: string): ParsedTimelineResult 
         const researchAreas = inferResearchAreas(topics, entry?.researchAreas);
 
         byKey.set(key, {
-          id: key,
+          id: baseSlug,
           name,
           fullName: entry?.fullName ?? `${name} ${confYear}`,
           year: confYear,
@@ -530,12 +546,27 @@ export function parseConferenceMarkdown(markdown: string): ParsedTimelineResult 
     }
   }
 
-  const conferences = Array.from(byKey.values()).sort((a, b) => {
-    const aMs = a.paperDeadline.timestampMs ?? Number.MAX_SAFE_INTEGER;
-    const bMs = b.paperDeadline.timestampMs ?? Number.MAX_SAFE_INTEGER;
-    if (aMs !== bMs) return aMs - bMs;
-    return a.name.localeCompare(b.name);
-  });
+  // Ensure unique React/bookmark IDs when a conference has multiple cycles in different months
+  const seenIds = new Set<string>();
+  const conferences = Array.from(byKey.values())
+    .sort((a, b) => {
+      const aMs = a.paperDeadline.timestampMs ?? Number.MAX_SAFE_INTEGER;
+      const bMs = b.paperDeadline.timestampMs ?? Number.MAX_SAFE_INTEGER;
+      if (aMs !== bMs) return aMs - bMs;
+      return a.name.localeCompare(b.name);
+    })
+    .map((conf) => {
+      if (!seenIds.has(conf.id)) {
+        seenIds.add(conf.id);
+        return conf;
+      }
+      const mk = conf.paperDeadline.gmt7Iso
+        ? conf.paperDeadline.gmt7Iso.slice(0, 7)
+        : 'tbd';
+      const uniqueId = `${conf.id}-${mk}`;
+      seenIds.add(uniqueId);
+      return { ...conf, id: uniqueId };
+    });
 
   return {
     conferences,

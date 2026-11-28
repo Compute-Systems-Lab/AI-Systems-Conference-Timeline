@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "lastCheckAt": "2026-11-28T17:35:57.510Z",
+  "lastSuccessfulUpdateAt": "2026-11-28T17:35:57.510Z",
+  "sourceReports": [
+    {
+      "name": "CCFDDL (ccf-deadlines)",
+      "count": 667,
+      "status": "ok"
+    },
+    {
+      "name": "AI Deadlines (huggingface)",
+      "count": 40,
+      "status": "ok"
+    },
+    {
+      "name": "Systems Conference Deadlines (ds-deadlines)",
+      "count": 83,
+      "status": "ok"
+    },
+    {
+      "name": "AI Deadlines (paperswithcode)",
+      "count": 192,
+      "status": "ok"
+    }
+  ],
+  "errors": [],
+  "lastDiff": {
+    "added": [],
+    "updated": [],
+    "preservedCount": 40,
+    "cfpSyncedKeys": [
+      "sigmod",
+      "naacl",
+      "sigcomm"
+    ],
+    "dataChanged": true
+  }
+}

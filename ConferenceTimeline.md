@@ -1,7 +1,7 @@
 # 11/2026
 | STT | Conference | ICORE 2026 | Research Topics phù hợp | Abstract deadline | Paper deadline | Conference 2027 |
 |---|---|---|---|---|---|---|
-| 1 | **CCGrid** 🆕 | **B** | Distributed AI, LLM Serving, Agentic AI, Resource Scheduling, Cloud Optimization, HPC | 24/11/2026 | 🟢 **01/12/2026** | 24–27/05 |
+| 1 | **CCGrid** 🆕 | **B** | Distributed AI, LLM Serving, Agentic AI, Resource Scheduling, Cloud Optimization, HPC | 02/12/2026 | 🟢 **09/12/2026** | 24–27/05 |
 | 2 | **DSN** 🆕 | **A** | Dependable Systems, AI Systems Reliability, Fault Tolerance, Distributed Systems | 25/11/2026 | 🟢 **02/12/2026** | 22–25/06 |
 | 3 | **Middleware** 🆕 | **A** | LLM Inference, Agentic AI, GPU Management, Scheduling, Cloud Middleware | 27/11/2026 | 🟢 **04/12/2026** | 13–17/12 |
 | 4 | **CoNEXT** 🆕 | **A** | Networking for AI, LLM Networking, Datacenter Networks, Cloud Systems | 27/11/2026 | 🟢 **04/12/2026** | 06–09/12 (dự kiến) |
@@ -12,7 +12,7 @@
 # 12/2026
 | Deadline | Conference | Rank | Hướng nghiên cứu | Loại submission |
 |---|---|---|---|---|
-| **01/12** | CCGrid | B | Cloud, LLM Systems, Agentic AI | Main paper |
+| **09/12** | CCGrid | B | Cloud, LLM Systems, Agentic AI | Main paper |
 | **02/12** | DSN | A | Dependable AI Systems | Research paper |
 | **04/12** | Middleware | A | Inference, Agentic AI, Scheduling | Winter cycle |
 | **04/12** | CoNEXT | A | Networking for AI, Cloud | December cycle |
@@ -74,3 +74,24 @@
 | 28 | [**OOPSLA**](https://2027.splashcon.org/track/splashoopsla2027) | A | Programming Languages, Program Analysis, Software Systems, Compiler Optimization | — | 🟢 **08/04/2027** | 10–15/10 |
 | 29 | [**IJCB**](https://ijcb2027.ieee-biometrics.org/) | B | Biometrics, Deep Learning, Pattern Recognition, Computer Vision | — | 🟢 **11/04/2027** | 13–17/09 |
 | 30 | [**ECAI**](https://ecai2027.org/) | A | Artificial Intelligence, Agents, Planning, Reasoning, Machine Learning, Optimization | — | 🟢 **15/04/2027** | 02–07/10 |
+
+<!-- AUTO-DISCOVERED-CONFERENCES-START -->
+<!-- Managed automatically by scripts/discover-and-update.mjs. Do not remove markers. -->
+
+# 12/2026
+| STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|---|
+| 49 | [**SIGMOD**](https://2027.sigmod.org) | A* | Inference Optimization, RAG | 04/12/2026 | **11/12/2026** | June 13-18, 2027 |
+| 50 | [**NAACL**](https://2027.naacl.org/) | A | LLM Serving, HPC | — | **24/12/2026** | June 1-5, 2027 |
+
+# 2/2027
+| STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|---|
+| 51 | [**SIGCOMM**](https://conferences.sigcomm.org/sigcomm/2027/) | A* | GPU Kernels, Distributed Systems | — | **03/02/2027** | August 8 - 12, 2027 |
+
+# 6/2027
+| STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|---|
+| 52 | [**CoNEXT**](https://conferences.sigcomm.org/co-next/2027/#!/home) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 6-9, 2027 (To be confirmed) |
+| 53 | [**Middleware**](https://middleware-conf.github.io/2027/) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 13-17, 2027 |
+<!-- AUTO-DISCOVERED-CONFERENCES-END -->

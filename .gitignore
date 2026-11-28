@@ -13,6 +13,7 @@ dist-ssr
 
 # Generated copy of root ConferenceTimeline.md
 public/ConferenceTimeline.md
+.cache/
 
 # Editor directories
 .vscode/*

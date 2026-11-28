@@ -183,7 +183,7 @@ export function Header({
             )}
 
             <a
-              href="https://github.com/Tng20042005/AI-Systems-Conference-Timeline"
+              href="https://github.com/Compute-Systems-Lab/AI-Systems-Conference-Timeline"
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub Repository"

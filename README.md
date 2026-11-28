@@ -2,7 +2,8 @@
 
 An interactive academic research dashboard and chronological conference submission tracker built with **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide Icons**, and **Marked**. It dynamically parses [`ConferenceTimeline.md`](./ConferenceTimeline.md) as the single source of truth, normalizes deadlines to **GMT+7 (Vietnam)** while preserving original time zones, and enriches venues with verified CFP submission requirements.
 
-**Live Site:** https://tng20042005.github.io/AI-Systems-Conference-Timeline/
+**Live Site:** https://compute-systems-lab.github.io/AI-Systems-Conference-Timeline/
+**Repository:** https://github.com/Compute-Systems-Lab/AI-Systems-Conference-Timeline
 
 ---
 
@@ -43,8 +44,19 @@ AI-Systems-Conference-Timeline/
 │   │   ├── ConferenceCard.tsx     # Card milestones, countdown, 4 action buttons
 │   │   ├── GuidelinesModal.tsx    # Detailed CFP requirements & official sources modal
 │   │   └── UploadMarkdownModal.tsx# Drag-and-drop / inline .md override editor
-│   └── test/                      # Vitest parser & React Testing Library UI suite
-└── docs/implementation_report.md  # Verification & deployment report
+│   └── test/                      # Vitest parser, discovery & UI test suite
+├── scripts/
+│   ├── sync-markdown.mjs          # Syncs root MD -> public/ConferenceTimeline.md
+│   ├── check-update-gate.mjs      # Persistent 72-hour scheduler gate
+│   ├── discover-and-update.mjs    # Automated multi-source discovery & CFP sync CLI
+│   └── lib/                       # Source fetchers, timezone converter, MD/CFP updaters
+├── data/discovery-state.json      # Last check/update diff & source audit log
+├── .github/workflows/
+│   ├── deploy.yml                 # GitHub Pages build & deploy (push + workflow_call)
+│   └── update-deadlines.yml       # Daily cron + 72h gate auto-updater
+└── docs/
+    ├── implementation_report.md   # Initial build & validation report
+    └── auto_update_report.md      # Automated discovery & CI validation report
 ```
 
 ---
@@ -65,11 +77,31 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+# 4. Run automated conference discovery (dry-run or live update)
+npm run discover:dry
+npm run discover
 ```
 
 ---
 
-## Updating Conference Data
+## Automated 3-Day Conference Discovery & Updates
+
+The repository includes a deterministic, zero-LLM-cost discovery and verification pipeline ([`scripts/discover-and-update.mjs`](./scripts/discover-and-update.mjs)) wired to [`.github/workflows/update-deadlines.yml`](./.github/workflows/update-deadlines.yml):
+
+1. **Public Data Sources**: Fetches `CCFDDL (ccf-deadlines)`, `AI Deadlines (huggingface)`, `AI Deadlines (paperswithcode)`, and `Systems Conference Deadlines (ds-deadlines)`.
+2. **Relevance & Ranking Filter**: Focuses on CORE/ICORE `A*` and `A` venues across `AI Agents`, `LLM Serving`, `KV Cache`, `GPU Kernels`, `Scheduling`, `Inference Optimization`, `Distributed Systems`, `HPC`, `Reasoning`, and `RAG`.
+3. **Polite Official CFP Verification**: Checks `robots.txt`, applies per-host rate limiting, resolves official homepages/CFPs, and extracts explicitly stated submission platforms, page limits, LaTeX templates, and blind review rules without fabricating missing values (`TBD` / `Unverified`).
+4. **Non-Destructive Sync**: Updates [`ConferenceTimeline.md`](./ConferenceTimeline.md) and [`src/data/cfpDatabase.ts`](./src/data/cfpDatabase.ts) (`// BEGIN AUTO-DISCOVERED ENTRIES`), preserving historical conferences and never overwriting manually verified data with unverified data.
+5. **Persistent 72-Hour Gate**: Runs daily at `02:00 UTC` via GitHub Actions and checks a persistent 72-hour gate (`actions/cache` + `data/discovery-state.json`) via [`scripts/check-update-gate.mjs`](./scripts/check-update-gate.mjs) to achieve an exact 3-day cadence without month-end cron irregularities.
+6. **Safe Validation & Deployment**: Validates `lint`, `typecheck`, `test`, and `build` before committing to `main`. Only when conference data meaningfully changes does it commit, push, and explicitly invoke [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) via `workflow_call` (avoiding `GITHUB_TOKEN`'s recursive `push` trigger limitation).
+
+### Manual Execution
+- **Via GitHub UI**: Open **Actions → Update Conference Deadlines → Run workflow** (`workflow_dispatch`, with `force: true` to bypass the 72-hour gate).
+- **Via Local CLI**: Run `npm run discover` (or `npm run discover:dry` to preview diffs without writing files).
+
+---
+
+## Updating Conference Data Manually
 
 1. Edit [`ConferenceTimeline.md`](./ConferenceTimeline.md) at the repository root (add rows, update dates, or adjust rankings/topics).
 2. Commit and push to `main`:
@@ -78,7 +110,7 @@ npm run build
    git commit -m "Update conference deadlines"
    git push origin main
    ```
-3. GitHub Actions automatically syncs `ConferenceTimeline.md`, runs `typecheck`, `test`, and `build`, and redeploys the updated site to GitHub Pages.
+3. GitHub Actions automatically syncs `ConferenceTimeline.md`, runs `lint`, `typecheck`, `test`, and `build`, and redeploys the updated site to GitHub Pages.
 
 For quick local experiments without modifying source code, click **Upload .md** in the top bar to load a custom `.md` file into `localStorage`.
 
@@ -88,9 +120,9 @@ For quick local experiments without modifying source code, click **Upload .md** 
 
 The repository is configured with:
 - Vite `base: '/AI-Systems-Conference-Timeline/'` in [`vite.config.ts`](./vite.config.ts).
-- Automated workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) triggered on every push to `main`.
+- Automated workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) triggered on push to `main`, manual dispatch, and `workflow_call` from `update-deadlines.yml`.
 
 To enable GitHub Pages on GitHub if not already active:
-1. Open **Settings → Pages** in `Tng20042005/AI-Systems-Conference-Timeline`.
+1. Open **Settings → Pages** in `Compute-Systems-Lab/AI-Systems-Conference-Timeline`.
 2. Set **Source** to **GitHub Actions**.
 3. Push to `main` (or trigger **Deploy to GitHub Pages** manually from the **Actions** tab).
