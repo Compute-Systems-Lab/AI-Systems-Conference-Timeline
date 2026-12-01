@@ -1718,7 +1718,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: 'https://openreview.net/group?id=aclweb.org/ACL/ARR/2026',
     guidelinesUrl: 'https://2027.naacl.org/calls/main_conference_papers/',
     officialSources: [{ label: 'NAACL Official Website', url: 'https://2027.naacl.org/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/naacl.yml' }, { label: 'NAACL CFP', url: 'https://2027.naacl.org/calls/main_conference_papers/' }],
-    lastVerified: '2026-11-28',
+    lastVerified: '2026-12-01',
   },
   'sigcomm': {
     key: 'sigcomm',
@@ -1750,7 +1750,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: null,
     guidelinesUrl: 'https://conferences.sigcomm.org/sigcomm/2027/',
     officialSources: [{ label: 'SIGCOMM Official Website', url: 'https://conferences.sigcomm.org/sigcomm/2027/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/NW/sigcomm.yml' }],
-    lastVerified: '2026-11-28',
+    lastVerified: '2026-12-01',
   },
   'sigmod': {
     key: 'sigmod',
@@ -1791,7 +1791,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: null,
     guidelinesUrl: 'https://2027.sigmod.org/calls_papers_important_dates.shtml',
     officialSources: [{ label: 'SIGMOD Official Website', url: 'https://2027.sigmod.org/' }, { label: 'Systems Conference Deadlines (ds-deadlines)', url: 'https://github.com/ds-deadlines/ds-deadlines.github.io' }, { label: 'SIGMOD CFP', url: 'https://2027.sigmod.org/calls_papers_important_dates.shtml' }],
-    lastVerified: '2026-11-28',
+    lastVerified: '2026-12-01',
   },
   // END AUTO-DISCOVERED ENTRIES
 };
