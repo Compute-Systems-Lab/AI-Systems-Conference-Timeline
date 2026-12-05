@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastCheckAt": "2026-12-01T18:32:43.294Z",
-  "lastSuccessfulUpdateAt": "2026-12-01T18:32:43.294Z",
+  "lastCheckAt": "2026-12-05T10:05:55.317Z",
+  "lastSuccessfulUpdateAt": "2026-12-05T10:05:55.317Z",
   "sourceReports": [
     {
       "name": "CCFDDL (ccf-deadlines)",
-      "count": 667,
+      "count": 668,
       "status": "ok"
     },
     {
@@ -26,13 +26,24 @@
   ],
   "errors": [],
   "lastDiff": {
-    "added": [],
+    "added": [
+      {
+        "key": "sc",
+        "name": "SC",
+        "year": 2027,
+        "cycle": "Main",
+        "rank": "A",
+        "paperGmt7": "02/04/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/sc.yml"
+      }
+    ],
     "updated": [],
     "preservedCount": 40,
     "cfpSyncedKeys": [
       "sigmod",
       "naacl",
-      "sigcomm"
+      "sigcomm",
+      "sc"
     ],
     "dataChanged": true
   }
