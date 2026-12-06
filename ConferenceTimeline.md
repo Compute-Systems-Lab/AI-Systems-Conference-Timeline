@@ -83,22 +83,31 @@
 |---:|---|:---:|---|---|---|---|
 | 49 | [**SIGMOD**](https://2027.sigmod.org/) | A* | Inference Optimization, RAG | 04/12/2026 | **11/12/2026** | June 13-18, 2027 |
 | 50 | [**ISPASS**](https://ispass.org/2027/) | B | Inference Optimization | 12/12/2026 | **19/12/2026** | May 9-11, 2027 |
-| 51 | [**NAACL**](https://2027.naacl.org/) | A | LLM Serving, HPC | — | **24/12/2026** | June 1-5, 2027 |
+| 51 | [**COLING**](https://2027.coling-iccl.org/) | B | LLM Serving | — | **24/12/2026** | May 9-14 (in-person) and 6-7 (virtual), 2027 |
+| 52 | [**NAACL**](https://2027.naacl.org/) | A | LLM Serving | — | **24/12/2026** | June 1-5, 2027 |
+
+# 1/2027
+| STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|---|
+| 53 | [**NOSSDAV**](https://nossdav.org/) | B | Distributed Systems | — | **12/01/2027** | TBD |
+| 54 | [**FCCM**](https://www.fccm.org/) | B | GPU Kernels | 11/01/2027 | **18/01/2027** | May 10-11, 2027 |
+| 55 | [**MDM**](https://mdm2027.github.io/index.html) | B | RAG | — | **26/01/2027** | June 28 - July 1, 2027 |
 
 # 2/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 52 | [**SIGCOMM**](https://conferences.sigcomm.org/sigcomm/2027/) | A* | Distributed Systems | — | **03/02/2027** | August 8 - 12, 2027 |
+| 56 | [**SIGCOMM**](https://conferences.sigcomm.org/sigcomm/2027/) | A* | Distributed Systems | — | **03/02/2027** | August 8 - 12, 2027 |
 
 # 4/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 53 | [**SC**](https://sc27.supercomputing.org/) | A | HPC | 26/03/2027 | **02/04/2027** | November 14-19, 2027 |
-| 54 | [**KR**](https://kr.org/KR2027/) | A* | Reasoning | 24/04/2027 | **29/04/2027** | September 21-24, 2027 |
+| 57 | [**SC**](https://sc27.supercomputing.org/) | A | HPC | 26/03/2027 | **02/04/2027** | November 14-19, 2027 |
+| 58 | [**IC2E**](https://conferences.computer.org/IC2E/2027/) | B | Scheduling | 17/04/2027 | **24/04/2027** | September 28-October 1, 2027 |
+| 59 | [**KR**](https://kr.org/KR2027/) | A* | Reasoning | 24/04/2027 | **29/04/2027** | September 21-24, 2027 |
 
 # 6/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 55 | [**CoNEXT**](https://conferences.sigcomm.org/co-next/2027/#!/home) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 6-9, 2027 (To be confirmed) |
-| 56 | [**Middleware**](https://middleware-conf.github.io/2027/) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 13-17, 2027 |
+| 60 | [**CoNEXT**](https://conferences.sigcomm.org/co-next/2027/#!/home) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 6-9, 2027 (To be confirmed) |
+| 61 | [**Middleware**](https://middleware-conf.github.io/2027/) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 13-17, 2027 |
 <!-- AUTO-DISCOVERED-CONFERENCES-END -->

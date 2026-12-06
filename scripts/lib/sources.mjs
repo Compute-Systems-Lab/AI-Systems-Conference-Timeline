@@ -82,16 +82,16 @@ export function normalizeRank(rawRank) {
 }
 
 const TARGET_TOPIC_KEYWORDS = [
-  { topic: 'AI Agents', re: /\bagent|multiagent|autonomous|aamas\b/i },
-  { topic: 'LLM Serving', re: /\bllm|language model|serving|foundation model|nlp|acl|emnlp|naacl|colm\b/i },
-  { topic: 'KV Cache', re: /\bkv[- ]?cache|memory management|cache\b/i },
-  { topic: 'GPU Kernels', re: /\bgpu|kernel|accelerator|computer architecture|micro|isca|hpca|asplos|ppopp|cgo\b/i },
-  { topic: 'Scheduling', re: /\bschedul|resource management|resource allocation|cluster|cloud computing|orchestrat|automated planning|icaps\b/i },
-  { topic: 'Inference Optimization', re: /\binference|compil|runtime|mlsys|machine learning system|performance analysis|ispass|icml|iclr|neurips|vldb|sigmod\b/i },
-  { topic: 'Distributed Systems', re: /\bdistributed system|operating system|osdi|sosp|nsdi|eurosys|fast|socc|middleware|icdcs|dsn|conext|sigcomm\b/i },
-  { topic: 'HPC', re: /\bhpc|high[- ]performance computing|supercomput|parallel computing|\bsc\b|ics|hpdc|spaa|euro-?par|ppopp\b/i },
-  { topic: 'Reasoning', re: /\breasoning|learning theory|machine learning|deep learning|reinforcement learning|colt|aaai|ijcai|ecai|neurips|iclr|icml\b/i },
-  { topic: 'RAG', re: /\brag|retrieval|information retrieval|sigir|vector|data management|database|vldb|sigmod|icde|cikm\b/i },
+  { topic: 'AI Agents', re: /\b(?:agents?|multi-?agents?|autonomous|aamas)\b/i },
+  { topic: 'LLM Serving', re: /\b(?:llms?|language models?|computational linguistics|serving|foundation models?|nlp|acl|emnlp|naacl|colm)\b/i },
+  { topic: 'KV Cache', re: /\b(?:kv[- ]?cache|memory management|cache)\b/i },
+  { topic: 'GPU Kernels', re: /\b(?:gpus?|kernels?|accelerators?|computer architecture|custom computing|micro|isca|hpca|asplos|ppopp|cgo)\b/i },
+  { topic: 'Scheduling', re: /\b(?:schedul\w*|resource management|resource allocation|cluster|cloud|orchestrat\w*|automated planning|icaps)\b/i },
+  { topic: 'Inference Optimization', re: /\b(?:inference|compil\w*|runtime|mlsys|machine learning systems?|performance analysis|ispass|icml|iclr|neurips|vldb|sigmod)\b/i },
+  { topic: 'Distributed Systems', re: /\b(?:distributed systems?|operating systems?|osdi|sosp|nsdi|eurosys|fast|socc|middleware|icdcs|dsn|conext|sigcomm|nossdav)\b/i },
+  { topic: 'HPC', re: /\b(?:hpc|high[- ]performance computing|supercomput\w*|parallel computing|sc|ics|hpdc|spaa|euro-?par|ppopp)\b/i },
+  { topic: 'Reasoning', re: /\b(?:reasoning|learning theory|machine learning|deep learning|reinforcement learning|colt|aaai|ijcai|ecai|neurips|iclr|icml)\b/i },
+  { topic: 'RAG', re: /\b(?:rag|retrieval|information retrieval|sigir|vector|data management|databases?|vldb|sigmod|icde|cikm)\b/i },
 ];
 
 /**
@@ -134,7 +134,8 @@ export function isCandidateRelevant(candidate) {
   const isKnownVenue = RELEVANT_VENUES.has(key);
 
   if (isKnownVenue) return true;
-  if ((rank === 'A*' || rank === 'A') && matchedTopics.length > 0) return true;
+  if ((rank === 'A*' || rank === 'A' || rank === 'B') && matchedTopics.length > 0)
+    return true;
   return false;
 }
 
@@ -351,9 +352,14 @@ export async function fetchCcfddlDeadlines() {
         const coreRank = normalizeRank(conf.rank?.core);
         const ccfRank = normalizeRank(conf.rank?.ccf);
         const effectiveRank = coreRank ?? ccfRank;
-        // Prioritize A* / A (allow B only if already in RELEVANT_VENUES)
+        // Include CORE/CCF A*, A, and B venues (or explicitly allowlisted venues)
         const key = normalizeConferenceKey(conf.title);
-        if (effectiveRank !== 'A*' && effectiveRank !== 'A' && !RELEVANT_VENUES.has(key)) {
+        if (
+          effectiveRank !== 'A*' &&
+          effectiveRank !== 'A' &&
+          effectiveRank !== 'B' &&
+          !RELEVANT_VENUES.has(key)
+        ) {
           continue;
         }
 

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastCheckAt": "2026-12-06T12:14:13.023Z",
-  "lastSuccessfulUpdateAt": "2026-12-06T12:14:13.023Z",
+  "lastCheckAt": "2026-12-06T12:23:50.445Z",
+  "lastSuccessfulUpdateAt": "2026-12-06T12:23:50.445Z",
   "sourceReports": [
     {
       "name": "CCFDDL (ccf-deadlines)",
-      "count": 1058,
+      "count": 1377,
       "status": "ok"
     },
     {
@@ -28,22 +28,63 @@
   "lastDiff": {
     "added": [
       {
-        "key": "ispass",
-        "name": "ISPASS",
+        "key": "coling",
+        "name": "COLING",
         "year": 2027,
         "cycle": "Main",
         "rank": "B",
-        "paperGmt7": "19/12/2026 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/ispass.yml"
+        "paperGmt7": "24/12/2026 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/coling.yml"
+      },
+      {
+        "key": "nossdav",
+        "name": "NOSSDAV",
+        "year": 2027,
+        "cycle": "Main",
+        "rank": "B",
+        "paperGmt7": "12/01/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/NW/nossdav.yml"
+      },
+      {
+        "key": "fccm",
+        "name": "FCCM",
+        "year": 2027,
+        "cycle": "Main",
+        "rank": "B",
+        "paperGmt7": "18/01/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/fccm.yml"
+      },
+      {
+        "key": "mdm",
+        "name": "MDM",
+        "year": 2027,
+        "cycle": "Main",
+        "rank": "B",
+        "paperGmt7": "26/01/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/mdm.yml"
+      },
+      {
+        "key": "ic2e",
+        "name": "IC2E",
+        "year": 2027,
+        "cycle": "Main",
+        "rank": "B",
+        "paperGmt7": "24/04/2027 · 04:59 GMT+7",
+        "sourceUrl": "https://github.com/ds-deadlines/ds-deadlines.github.io"
       }
     ],
     "updated": [],
     "preservedCount": 37,
     "cfpSyncedKeys": [
       "sigmod",
+      "coling",
       "naacl",
+      "nossdav",
+      "fccm",
+      "mdm",
       "sigcomm",
       "sc",
+      "ic2e",
       "kr"
     ],
     "dataChanged": true
