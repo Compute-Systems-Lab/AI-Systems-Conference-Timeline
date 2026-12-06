@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastCheckAt": "2026-12-06T09:51:49.354Z",
-  "lastSuccessfulUpdateAt": "2026-12-06T09:51:49.354Z",
+  "lastCheckAt": "2026-12-06T12:14:13.023Z",
+  "lastSuccessfulUpdateAt": "2026-12-06T12:14:13.023Z",
   "sourceReports": [
     {
       "name": "CCFDDL (ccf-deadlines)",
-      "count": 1051,
+      "count": 1058,
       "status": "ok"
     },
     {
@@ -28,13 +28,13 @@
   "lastDiff": {
     "added": [
       {
-        "key": "kr",
-        "name": "KR",
+        "key": "ispass",
+        "name": "ISPASS",
         "year": 2027,
         "cycle": "Main",
-        "rank": "A*",
-        "paperGmt7": "29/04/2027 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/kr.yml"
+        "rank": "B",
+        "paperGmt7": "19/12/2026 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/ispass.yml"
       }
     ],
     "updated": [],

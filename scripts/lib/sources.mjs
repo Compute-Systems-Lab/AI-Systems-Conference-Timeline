@@ -87,7 +87,7 @@ const TARGET_TOPIC_KEYWORDS = [
   { topic: 'KV Cache', re: /\bkv[- ]?cache|memory management|cache\b/i },
   { topic: 'GPU Kernels', re: /\bgpu|kernel|accelerator|computer architecture|micro|isca|hpca|asplos|ppopp|cgo\b/i },
   { topic: 'Scheduling', re: /\bschedul|resource management|resource allocation|cluster|cloud computing|orchestrat|automated planning|icaps\b/i },
-  { topic: 'Inference Optimization', re: /\binference|compil|runtime|mlsys|machine learning system|icml|iclr|neurips|vldb|sigmod\b/i },
+  { topic: 'Inference Optimization', re: /\binference|compil|runtime|mlsys|machine learning system|performance analysis|ispass|icml|iclr|neurips|vldb|sigmod\b/i },
   { topic: 'Distributed Systems', re: /\bdistributed system|operating system|osdi|sosp|nsdi|eurosys|fast|socc|middleware|icdcs|dsn|conext|sigcomm\b/i },
   { topic: 'HPC', re: /\bhpc|high[- ]performance computing|supercomput|parallel computing|\bsc\b|ics|hpdc|spaa|euro-?par|ppopp\b/i },
   { topic: 'Reasoning', re: /\breasoning|learning theory|machine learning|deep learning|reinforcement learning|colt|aaai|ijcai|ecai|neurips|iclr|icml\b/i },
@@ -100,7 +100,7 @@ const TARGET_TOPIC_KEYWORDS = [
  */
 const RELEVANT_VENUES = new Set([
   'neurips', 'icml', 'iclr', 'acl', 'emnlp', 'naacl', 'colm', 'aaai', 'ijcai', 'ecai', 'aamas', 'icaps', 'colt', 'aistats', 'uai', 'corl', 'mlsys',
-  'osdi', 'sosp', 'nsdi', 'eurosys', 'asplos', 'isca', 'micro', 'hpca', 'fast', 'socc', 'acm atc', 'usenix atc', 'hotos', 'middleware', 'apsys', 'vee',
+  'osdi', 'sosp', 'nsdi', 'eurosys', 'asplos', 'isca', 'micro', 'hpca', 'fast', 'socc', 'acm atc', 'usenix atc', 'hotos', 'middleware', 'apsys', 'vee', 'ispass',
   'sc', 'ics', 'hpdc', 'ppopp', 'spaa', 'ccgrid', 'cluster', 'ipdps', 'euro-par', 'europar', 'cgo', 'pldi', 'popl', 'oopsla', 'ecoop', 'icfp',
   'vldb', 'sigmod', 'icde', 'sigir', 'kdd', 'cikm', 'www', 'thewebconf',
   'sigcomm', 'conext', 'mobisys', 'mobicom', 'sigmetrics', 'dsn', 'icdcs',
