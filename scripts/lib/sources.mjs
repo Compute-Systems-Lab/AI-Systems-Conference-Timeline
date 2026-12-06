@@ -1,5 +1,5 @@
 import { load as parseYaml } from 'js-yaml';
-import { politeFetch } from './robotsAndVerify.mjs';
+import { mapWithConcurrency, politeFetch } from './robotsAndVerify.mjs';
 import { convertFeedDeadlineToGmt7 } from './timezoneHelper.mjs';
 
 const CCF_RELEVANT_SUBS = new Set(['AI', 'DS', 'DB', 'NW', 'SE']);
@@ -9,9 +9,16 @@ const CCF_RELEVANT_SUBS = new Set(['AI', 'DS', 'DB', 'NW', 'SE']);
  */
 const ALIAS_MAP = new Map([
   ['usenix osdi', 'osdi'],
+  ['usenix_osdi', 'osdi'],
   ['usenix atc', 'acm atc'],
+  ['usenix_atc', 'acm atc'],
   ['acm sigops atc', 'acm atc'],
   ['atc', 'acm atc'],
+  ['usenix nsdi', 'nsdi'],
+  ['usenix_nsdi', 'nsdi'],
+  ['usenix fast', 'fast'],
+  ['usenix_fast', 'fast'],
+  ['acm socc', 'socc'],
   ['acm middleware', 'middleware'],
   ['ieee/acm ccgrid', 'ccgrid'],
   ['ieee icdcs', 'icdcs'],
@@ -26,6 +33,7 @@ const ALIAS_MAP = new Map([
   ['cec', 'ieee cec'],
   ['ieee/ifip dsn', 'dsn'],
   ['sigmod/pods', 'sigmod'],
+  ['pods', 'sigmod'],
   ['pvldb', 'vldb'],
   ['sigkdd', 'kdd'],
 ]);
@@ -77,22 +85,22 @@ const TARGET_TOPIC_KEYWORDS = [
   { topic: 'AI Agents', re: /\bagent|multiagent|autonomous|aamas\b/i },
   { topic: 'LLM Serving', re: /\bllm|language model|serving|foundation model|nlp|acl|emnlp|naacl|colm\b/i },
   { topic: 'KV Cache', re: /\bkv[- ]?cache|memory management|cache\b/i },
-  { topic: 'GPU Kernels', re: /\bgpu|kernel|accelerator|architecture|micro|isca|hpca|asplos|ppopp|cgo\b/i },
-  { topic: 'Scheduling', re: /\bschedul|resource|cluster|cloud|orchestrat|planning|icaps\b/i },
-  { topic: 'Inference Optimization', re: /\binference|compil|runtime|optimiz|mlsys|icml|iclr|neurips|vldb|sigmod\b/i },
-  { topic: 'Distributed Systems', re: /\bdistributed|operating system|osdi|sosp|nsdi|eurosys|fast|middleware|icdcs|dsn|conext|sigcomm\b/i },
-  { topic: 'HPC', re: /\bhpc|supercomput|parallel|\bsc\b|ics|hpdc|spaa|euro-?par|ppopp\b/i },
-  { topic: 'Reasoning', re: /\breasoning|learning|theory|colt|aaai|ijcai|ecai|neurips|iclr|icml\b/i },
-  { topic: 'RAG', re: /\brag|retrieval|information retrieval|sigir|vector|database|vldb|sigmod|icde|cikm\b/i },
+  { topic: 'GPU Kernels', re: /\bgpu|kernel|accelerator|computer architecture|micro|isca|hpca|asplos|ppopp|cgo\b/i },
+  { topic: 'Scheduling', re: /\bschedul|resource management|resource allocation|cluster|cloud computing|orchestrat|automated planning|icaps\b/i },
+  { topic: 'Inference Optimization', re: /\binference|compil|runtime|mlsys|machine learning system|icml|iclr|neurips|vldb|sigmod\b/i },
+  { topic: 'Distributed Systems', re: /\bdistributed system|operating system|osdi|sosp|nsdi|eurosys|fast|socc|middleware|icdcs|dsn|conext|sigcomm\b/i },
+  { topic: 'HPC', re: /\bhpc|high[- ]performance computing|supercomput|parallel computing|\bsc\b|ics|hpdc|spaa|euro-?par|ppopp\b/i },
+  { topic: 'Reasoning', re: /\breasoning|learning theory|machine learning|deep learning|reinforcement learning|colt|aaai|ijcai|ecai|neurips|iclr|icml\b/i },
+  { topic: 'RAG', re: /\brag|retrieval|information retrieval|sigir|vector|data management|database|vldb|sigmod|icde|cikm\b/i },
 ];
 
 /**
  * Curated allowlist of top AI, ML, Systems, Architecture, DB, and Networking venues
- * so we stay focused on relevant CORE A* / A / high-value systems & AI conferences.
+ * so we always include core venues even if feed tags are minimal.
  */
 const RELEVANT_VENUES = new Set([
-  'neurips', 'icml', 'iclr', 'acl', 'emnlp', 'naacl', 'colm', 'aaai', 'ijcai', 'ecai', 'aamas', 'icaps', 'colt', 'aistats', 'uai', 'corl',
-  'osdi', 'sosp', 'nsdi', 'eurosys', 'asplos', 'isca', 'micro', 'hpca', 'fast', 'acm atc', 'usenix atc', 'hotos', 'middleware', 'apsys', 'vee',
+  'neurips', 'icml', 'iclr', 'acl', 'emnlp', 'naacl', 'colm', 'aaai', 'ijcai', 'ecai', 'aamas', 'icaps', 'colt', 'aistats', 'uai', 'corl', 'mlsys',
+  'osdi', 'sosp', 'nsdi', 'eurosys', 'asplos', 'isca', 'micro', 'hpca', 'fast', 'socc', 'acm atc', 'usenix atc', 'hotos', 'middleware', 'apsys', 'vee',
   'sc', 'ics', 'hpdc', 'ppopp', 'spaa', 'ccgrid', 'cluster', 'ipdps', 'euro-par', 'europar', 'cgo', 'pldi', 'popl', 'oopsla', 'ecoop', 'icfp',
   'vldb', 'sigmod', 'icde', 'sigir', 'kdd', 'cikm', 'www', 'thewebconf',
   'sigcomm', 'conext', 'mobisys', 'mobicom', 'sigmetrics', 'dsn', 'icdcs',
@@ -249,17 +257,12 @@ export async function fetchHuggingFaceAiDeadlines() {
   const ymlFiles = files.filter((f) => f.name && f.name.endsWith('.yml'));
   const results = [];
 
-  for (const file of ymlFiles) {
-    const stem = file.name.replace(/\.yml$/, '').toLowerCase();
-    // Pre-filter to relevant venues or fetch top conferences cleanly
-    if (!RELEVANT_VENUES.has(stem) && !RELEVANT_VENUES.has(stem.replace(/_/g, ' '))) {
-      continue;
-    }
+  await mapWithConcurrency(ymlFiles, 6, async (file) => {
     try {
       const fRes = await politeFetch(file.download_url);
-      if (!fRes.ok) continue;
+      if (!fRes.ok) return;
       const entries = parseYaml(await fRes.text());
-      if (!Array.isArray(entries)) continue;
+      if (!Array.isArray(entries)) return;
 
       for (const item of entries) {
         if (!item || !item.title || !Array.isArray(item.deadlines)) continue;
@@ -309,14 +312,15 @@ export async function fetchHuggingFaceAiDeadlines() {
         });
       }
     } catch {
-      continue;
+      // skip unreachable/malformed file
     }
-  }
+  });
   return results;
 }
 
 /**
- * Fetches candidates from `ccfddl/ccf-deadlines`.
+ * Fetches candidates from `ccfddl/ccf-deadlines` across all AI, DS, DB, NW, and SE
+ * specifications (no venue allowlist pre-filter, enabling full discovery of new A* / A venues).
  */
 export async function fetchCcfddlDeadlines() {
   const treeUrl = 'https://api.github.com/repos/ccfddl/ccf-deadlines/git/trees/main?recursive=1';
@@ -330,22 +334,17 @@ export async function fetchCcfddlDeadlines() {
     .filter((p) => {
       if (!p || !p.startsWith('conference/') || !p.endsWith('.yml')) return false;
       const parts = p.split('/');
-      if (parts.length !== 3 || !CCF_RELEVANT_SUBS.has(parts[1])) return false;
-      const stem = parts[2].replace(/\.yml$/, '').toLowerCase();
-      return (
-        RELEVANT_VENUES.has(stem) ||
-        RELEVANT_VENUES.has(stem.replace(/_/g, ' '))
-      );
+      return parts.length === 3 && CCF_RELEVANT_SUBS.has(parts[1]);
     });
 
   const results = [];
-  for (const relPath of ymlPaths) {
+  await mapWithConcurrency(ymlPaths, 6, async (relPath) => {
     const rawUrl = `https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/${relPath}`;
     try {
       const fRes = await politeFetch(rawUrl);
-      if (!fRes.ok) continue;
+      if (!fRes.ok) return;
       const docs = parseYaml(await fRes.text());
-      if (!Array.isArray(docs)) continue;
+      if (!Array.isArray(docs)) return;
 
       for (const conf of docs) {
         if (!conf || !conf.title || !Array.isArray(conf.confs)) continue;
@@ -377,7 +376,7 @@ export async function fetchCcfddlDeadlines() {
               fullName: conf.description ? String(conf.description).trim() : null,
               year: Number(edition.year) || paper.gmt7.year,
               cycle: normalizeCycleLabel(slot.comment, edition.comment),
-              rank: coreRank,
+              rank: effectiveRank,
               tags: conf.sub ? [String(conf.sub)] : [],
               sub: conf.sub ? String(conf.sub) : '',
               note: slot.comment ? String(slot.comment) : '',
@@ -392,8 +391,8 @@ export async function fetchCcfddlDeadlines() {
         }
       }
     } catch {
-      continue;
+      // skip unreachable/malformed file
     }
-  }
+  });
   return results;
 }

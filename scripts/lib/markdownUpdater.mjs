@@ -303,9 +303,18 @@ export function updateMarkdownWithDiscoveries(existingMarkdown, candidates, opti
       continue;
     }
 
-    // Deduplicate among newly discovered entries by (key, monthKey, cycle)
+    // Deduplicate among newly discovered entries by (key, monthKey) when dates
+    // are within ±2 days (avoids duplicate rows when one feed labels "Round 2"
+    // and another labels "Main" for the same deadline).
     const dedupNewKey = `${monthKey}::${(cand.cycle || 'main').toLowerCase()}`;
-    if (newEntries.some((e) => e._dedupKey === dedupNewKey)) {
+    const sameMonthDup = newEntries.some((e) => {
+      if (!e._dedupKey.startsWith(`${monthKey}::`)) return false;
+      const diffDays = Math.abs(
+        (cand.paperDeadline.utcMs - e.paperDeadline.utcMs) / 86_400_000,
+      );
+      return diffDays <= 2 || e._dedupKey === dedupNewKey;
+    });
+    if (sameMonthDup) {
       continue;
     }
 

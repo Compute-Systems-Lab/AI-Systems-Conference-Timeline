@@ -2,6 +2,7 @@ const USER_AGENT =
   'AI-Systems-Conference-Timeline-Bot/1.0 (+https://github.com/Compute-Systems-Lab/AI-Systems-Conference-Timeline)';
 const REQUEST_TIMEOUT_MS = 8000;
 const MIN_HOST_DELAY_MS = 350;
+const GITHUB_HOST_DELAY_MS = 80;
 
 const robotsCache = new Map();
 const lastHostRequestMs = new Map();
@@ -11,13 +12,35 @@ function sleep(ms) {
 }
 
 async function rateLimitHost(hostname) {
+  const minDelay =
+    hostname === 'raw.githubusercontent.com' || hostname === 'api.github.com'
+      ? GITHUB_HOST_DELAY_MS
+      : MIN_HOST_DELAY_MS;
   const now = Date.now();
   const last = lastHostRequestMs.get(hostname) ?? 0;
-  const wait = MIN_HOST_DELAY_MS - (now - last);
+  const wait = minDelay - (now - last);
   if (wait > 0) {
     await sleep(wait);
   }
   lastHostRequestMs.set(hostname, Date.now());
+}
+
+export async function mapWithConcurrency(items, concurrency, fn) {
+  const results = new Array(items.length);
+  let idx = 0;
+  async function worker() {
+    while (idx < items.length) {
+      const current = idx;
+      idx += 1;
+      results[current] = await fn(items[current], current);
+    }
+  }
+  const workers = Array.from(
+    { length: Math.min(concurrency, Math.max(1, items.length)) },
+    () => worker(),
+  );
+  await Promise.all(workers);
+  return results;
 }
 
 export async function politeFetch(url, options = {}) {

@@ -28,7 +28,7 @@ function parseCliArgs(argv) {
     dryRun: false,
     skipCfpVerify: false,
     fixturePath: null,
-    minCutoffIso: '2026-11-28T00:00:00Z',
+    minCutoffIso: null,
     maxHorizonDays: 365,
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -54,7 +54,22 @@ export function deduplicateCandidates(rawCandidates) {
     const key = normalizeConferenceKey(cand.name);
     const g = cand.paperDeadline.gmt7;
     const cycle = (cand.cycle || 'main').toLowerCase();
-    const slotKey = `${key}::${g.year}-${String(g.month).padStart(2, '0')}::${cycle}`;
+    // Deduplicate by (conferenceKey, gmt7Month); keep separate slots only if
+    // deadlines in the same month are > 2 days apart (e.g., distinct cycles).
+    const baseMonthKey = `${key}::${g.year}-${String(g.month).padStart(2, '0')}`;
+    let slotKey = `${baseMonthKey}::${cycle}`;
+
+    // Merge unlabeled ('main') with an already-seen slot within ±2 days
+    for (const [existingKey, existingVal] of bySlot.entries()) {
+      if (!existingKey.startsWith(`${baseMonthKey}::`)) continue;
+      const daysDiff = Math.abs(
+        (cand.paperDeadline.utcMs - existingVal.paperDeadline.utcMs) / 86_400_000,
+      );
+      if (daysDiff <= 2) {
+        slotKey = existingKey;
+        break;
+      }
+    }
 
     const existing = bySlot.get(slotKey);
     if (!existing) {
@@ -98,7 +113,9 @@ export function deduplicateCandidates(rawCandidates) {
 
 export async function runDiscoveryAndUpdate(options = {}) {
   const nowMs = options.nowMs ?? Date.now();
-  const minCutoffMs = Date.parse(options.minCutoffIso ?? '2026-11-28T00:00:00Z');
+  const minCutoffMs = options.minCutoffIso
+    ? Date.parse(options.minCutoffIso)
+    : nowMs;
   const maxCutoffMs =
     nowMs + (options.maxHorizonDays ?? 365) * 86_400_000;
   const verifiedDate = new Date(nowMs).toISOString().slice(0, 10);

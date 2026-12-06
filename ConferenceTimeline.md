@@ -81,22 +81,23 @@
 # 12/2026
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 49 | [**SIGMOD**](https://2027.sigmod.org) | A* | Inference Optimization, RAG | 04/12/2026 | **11/12/2026** | June 13-18, 2027 |
+| 49 | [**SIGMOD**](https://2027.sigmod.org/) | A* | Inference Optimization, RAG | 04/12/2026 | **11/12/2026** | June 13-18, 2027 |
 | 50 | [**NAACL**](https://2027.naacl.org/) | A | LLM Serving, HPC | — | **24/12/2026** | June 1-5, 2027 |
 
 # 2/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 51 | [**SIGCOMM**](https://conferences.sigcomm.org/sigcomm/2027/) | A* | GPU Kernels, Distributed Systems | — | **03/02/2027** | August 8 - 12, 2027 |
+| 51 | [**SIGCOMM**](https://conferences.sigcomm.org/sigcomm/2027/) | A* | Distributed Systems | — | **03/02/2027** | August 8 - 12, 2027 |
 
 # 4/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
 | 52 | [**SC**](https://sc27.supercomputing.org/) | A | HPC | 26/03/2027 | **02/04/2027** | November 14-19, 2027 |
+| 53 | [**KR**](https://kr.org/KR2027/) | A* | Reasoning | 24/04/2027 | **29/04/2027** | September 21-24, 2027 |
 
 # 6/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 53 | [**CoNEXT**](https://conferences.sigcomm.org/co-next/2027/#!/home) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 6-9, 2027 (To be confirmed) |
-| 54 | [**Middleware**](https://middleware-conf.github.io/2027/) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 13-17, 2027 |
+| 54 | [**CoNEXT**](https://conferences.sigcomm.org/co-next/2027/#!/home) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 6-9, 2027 (To be confirmed) |
+| 55 | [**Middleware**](https://middleware-conf.github.io/2027/) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 13-17, 2027 |
 <!-- AUTO-DISCOVERED-CONFERENCES-END -->
