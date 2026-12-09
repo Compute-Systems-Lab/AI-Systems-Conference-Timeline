@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastCheckAt": "2026-12-06T12:23:50.445Z",
-  "lastSuccessfulUpdateAt": "2026-12-06T12:23:50.445Z",
+  "lastCheckAt": "2026-12-09T14:10:13.362Z",
+  "lastSuccessfulUpdateAt": "2026-12-09T14:10:13.362Z",
   "sourceReports": [
     {
       "name": "CCFDDL (ccf-deadlines)",
-      "count": 1377,
+      "count": 1385,
       "status": "ok"
     },
     {
@@ -28,53 +28,34 @@
   "lastDiff": {
     "added": [
       {
-        "key": "coling",
-        "name": "COLING",
-        "year": 2027,
-        "cycle": "Main",
-        "rank": "B",
-        "paperGmt7": "24/12/2026 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/coling.yml"
+        "key": "fast",
+        "name": "FAST",
+        "year": 2028,
+        "cycle": "Spring cycle",
+        "rank": "A",
+        "paperGmt7": "17/03/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/fast.yml"
       },
       {
-        "key": "nossdav",
-        "name": "NOSSDAV",
-        "year": 2027,
-        "cycle": "Main",
-        "rank": "B",
-        "paperGmt7": "12/01/2027 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/NW/nossdav.yml"
-      },
-      {
-        "key": "fccm",
-        "name": "FCCM",
-        "year": 2027,
-        "cycle": "Main",
-        "rank": "B",
-        "paperGmt7": "18/01/2027 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/fccm.yml"
-      },
-      {
-        "key": "mdm",
-        "name": "MDM",
-        "year": 2027,
-        "cycle": "Main",
-        "rank": "B",
-        "paperGmt7": "26/01/2027 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/mdm.yml"
-      },
-      {
-        "key": "ic2e",
-        "name": "IC2E",
-        "year": 2027,
-        "cycle": "Main",
-        "rank": "B",
-        "paperGmt7": "24/04/2027 · 04:59 GMT+7",
-        "sourceUrl": "https://github.com/ds-deadlines/ds-deadlines.github.io"
+        "key": "fast",
+        "name": "FAST",
+        "year": 2028,
+        "cycle": "Fall cycle",
+        "rank": "A",
+        "paperGmt7": "08/09/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/fast.yml"
       }
     ],
-    "updated": [],
-    "preservedCount": 37,
+    "updated": [
+      {
+        "key": "ecai",
+        "name": "ECAI",
+        "year": 2027,
+        "reason": "Deadline extended from 15/04/2027 to 01/05/2027 (GMT+7)",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/ecai.yml"
+      }
+    ],
+    "preservedCount": 33,
     "cfpSyncedKeys": [
       "sigmod",
       "coling",
@@ -83,6 +64,7 @@
       "fccm",
       "mdm",
       "sigcomm",
+      "fast",
       "sc",
       "ic2e",
       "kr"
