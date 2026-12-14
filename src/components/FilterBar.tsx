@@ -1,4 +1,4 @@
-import { Bookmark, Filter, Search, Sparkles, X } from 'lucide-react';
+import { Bookmark, EyeOff, Filter, Search, Sparkles, X } from 'lucide-react';
 import {
   RESEARCH_AREAS,
   type DeadlineStatus,
@@ -16,6 +16,7 @@ export interface FilterState {
   researchAreas: ResearchAreaFilter[];
   highlightWindow: HighlightWindow;
   bookmarkedOnly: boolean;
+  hideExpired: boolean;
 }
 
 interface FilterBarProps {
@@ -76,7 +77,8 @@ export function FilterBar({
     filters.platform !== 'all' ||
     filters.status !== 'all' ||
     filters.researchAreas.length > 0 ||
-    filters.bookmarkedOnly;
+    filters.bookmarkedOnly ||
+    !filters.hideExpired;
 
   return (
     <section
@@ -223,6 +225,29 @@ export function FilterBar({
               className={`h-3.5 w-3.5 ${filters.bookmarkedOnly ? 'fill-amber-500 text-amber-500' : ''}`}
             />
             Bookmarked Only
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              onChange({
+                ...filters,
+                hideExpired: !filters.hideExpired,
+                status:
+                  !filters.hideExpired && filters.status === 'expired'
+                    ? 'all'
+                    : filters.status,
+              })
+            }
+            aria-pressed={filters.hideExpired}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+              filters.hideExpired
+                ? 'border-emerald-400 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:bg-slate-800'
+            }`}
+          >
+            <EyeOff className="h-3.5 w-3.5" />
+            Auto-hide Expired
           </button>
         </div>
 

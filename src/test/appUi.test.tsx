@@ -23,7 +23,7 @@ describe('AI Systems Conference Timeline UI', () => {
     expect(screen.getByRole('region', { name: 'January 2027' })).toBeInTheDocument();
 
     const articles = screen.getAllByRole('article');
-    expect(articles.length).toBeGreaterThanOrEqual(42);
+    expect(articles.length).toBeGreaterThanOrEqual(30);
     expect(articles[0]).toHaveAttribute('data-side', 'left');
     expect(articles[1]).toHaveAttribute('data-side', 'right');
   });
@@ -37,8 +37,8 @@ describe('AI Systems Conference Timeline UI', () => {
 
     const articles = screen.getAllByRole('article');
     expect(articles.length).toBeGreaterThan(0);
-    expect(articles.length).toBeLessThan(42);
-    expect(screen.getByText(/OSDI/)).toBeInTheDocument();
+    expect(articles.length).toBeLessThan(35);
+    expect(screen.getByText(/^ACL$/)).toBeInTheDocument();
   });
 
   it('toggles between Timeline View and Table View and opens Guidelines modal', async () => {
@@ -49,15 +49,15 @@ describe('AI Systems Conference Timeline UI', () => {
     expect(screen.getByRole('table')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Timeline/i }));
-    const osdiCard = screen
+    const icmlCard = screen
       .getAllByRole('article')
-      .find((el) => within(el).queryByText(/^OSDI$/));
-    expect(osdiCard).toBeDefined();
+      .find((el) => within(el).queryByText(/^ICML$/));
+    expect(icmlCard).toBeDefined();
 
-    await user.click(within(osdiCard!).getByRole('button', { name: /Guidelines/i }));
+    await user.click(within(icmlCard!).getByRole('button', { name: /Guidelines/i }));
     const dialog = screen.getByRole('dialog');
-    expect(within(dialog).getByText(/OSDI 2027 — Submission Guidelines/)).toBeInTheDocument();
-    expect(within(dialog).getByText(/USENIX two-column/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/ICML 2027 — Submission Guidelines/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/8 pages main text/)).toBeInTheDocument();
   });
 
   it('persists bookmarks and theme mode in localStorage', async () => {

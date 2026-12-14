@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastCheckAt": "2026-12-12T16:25:55.413Z",
-  "lastSuccessfulUpdateAt": "2026-12-12T16:25:55.413Z",
+  "lastCheckAt": "2026-12-14T14:48:42.657Z",
+  "lastSuccessfulUpdateAt": "2026-12-14T14:48:42.657Z",
   "sourceReports": [
     {
       "name": "CCFDDL (ccf-deadlines)",
-      "count": 1385,
+      "count": 1387,
       "status": "ok"
     },
     {
@@ -28,62 +28,129 @@
   "lastDiff": {
     "added": [
       {
-        "key": "sigmod",
-        "name": "SIGMOD",
-        "year": 2028,
-        "cycle": "Round 1",
-        "rank": "A*",
-        "paperGmt7": "18/01/2027 · 05:59 GMT+7",
-        "sourceUrl": "https://github.com/ds-deadlines/ds-deadlines.github.io"
-      },
-      {
-        "key": "kdd",
-        "name": "KDD",
+        "key": "ecml-pkdd",
+        "name": "ECML-PKDD",
         "year": 2027,
         "cycle": "Main",
-        "rank": "A*",
-        "paperGmt7": "26/01/2027 · 05:59 GMT+7",
-        "sourceUrl": "https://github.com/ds-deadlines/ds-deadlines.github.io"
-      },
-      {
-        "key": "ase",
-        "name": "ASE",
-        "year": 2027,
-        "cycle": "Main",
-        "rank": "A*",
-        "paperGmt7": "11/03/2027 · 05:59 GMT+7",
-        "sourceUrl": "https://github.com/ds-deadlines/ds-deadlines.github.io"
-      },
-      {
-        "key": "sigmod",
-        "name": "SIGMOD",
-        "year": 2028,
-        "cycle": "Round 2",
-        "rank": "A*",
-        "paperGmt7": "18/04/2027 · 04:59 GMT+7",
-        "sourceUrl": "https://github.com/ds-deadlines/ds-deadlines.github.io"
-      },
-      {
-        "key": "sigmod",
-        "name": "SIGMOD",
-        "year": 2028,
-        "cycle": "Main",
-        "rank": "A*",
-        "paperGmt7": "18/07/2027 · 04:59 GMT+7",
-        "sourceUrl": "https://github.com/ds-deadlines/ds-deadlines.github.io"
-      },
-      {
-        "key": "sigmod",
-        "name": "SIGMOD",
-        "year": 2028,
-        "cycle": "Main",
-        "rank": "A*",
-        "paperGmt7": "18/10/2027 · 04:59 GMT+7",
-        "sourceUrl": "https://github.com/ds-deadlines/ds-deadlines.github.io"
+        "rank": "A",
+        "paperGmt7": "13/03/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml"
       }
     ],
-    "updated": [],
-    "preservedCount": 34,
+    "updated": [
+      {
+        "key": "ets",
+        "name": "ETS",
+        "year": 2027,
+        "reason": "Deadline extended from 15/12/2026 to 23/12/2026 (GMT+7)",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/ets.yml"
+      }
+    ],
+    "removed": [
+      {
+        "key": "ccgrid",
+        "name": "CCGrid",
+        "paperDate": "09/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "dsn",
+        "name": "DSN",
+        "paperDate": "02/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "middleware",
+        "name": "Middleware",
+        "paperDate": "04/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "conext",
+        "name": "CoNEXT",
+        "paperDate": "04/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "mobisys",
+        "name": "MobiSys",
+        "paperDate": "04/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "cpaior",
+        "name": "CPAIOR",
+        "paperDate": "07/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "ccgrid",
+        "name": "CCGrid",
+        "paperDate": "09/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "dsn",
+        "name": "DSN",
+        "paperDate": "02/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "middleware",
+        "name": "Middleware",
+        "paperDate": "04/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "conext",
+        "name": "CoNEXT",
+        "paperDate": "04/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "mobisys",
+        "name": "MobiSys",
+        "paperDate": "04/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "cpaior",
+        "name": "CPAIOR",
+        "paperDate": "07/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "ics",
+        "name": "ICS",
+        "paperDate": "07/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "osdi",
+        "name": "OSDI",
+        "paperDate": "08/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "aamas",
+        "name": "AAMAS",
+        "paperDate": "11/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "isca",
+        "name": "ISCA",
+        "paperDate": "13/12/2026",
+        "reason": "Paper submission deadline passed"
+      },
+      {
+        "key": "sigmod",
+        "name": "SIGMOD",
+        "paperDate": "11/12/2026",
+        "reason": "Paper submission deadline passed"
+      }
+    ],
+    "preservedCount": 32,
     "cfpSyncedKeys": [
       "coling",
       "naacl",
@@ -94,6 +161,7 @@
       "mdm",
       "sigcomm",
       "ase",
+      "ecml-pkdd",
       "fast",
       "sc",
       "ic2e",

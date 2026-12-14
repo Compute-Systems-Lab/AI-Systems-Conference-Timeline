@@ -32,6 +32,7 @@ const DEFAULT_FILTERS: FilterState = {
   researchAreas: [],
   highlightWindow: 'all',
   bookmarkedOnly: false,
+  hideExpired: true,
 };
 
 function readJsonStorage<T>(key: string, fallback: T): T {
@@ -60,9 +61,10 @@ export function App({ initialMarkdown }: { initialMarkdown?: string }) {
     readJsonStorage<ViewMode>(STORAGE_KEYS.viewMode, 'timeline'),
   );
 
-  const [filters, setFilters] = useState<FilterState>(() =>
-    readJsonStorage<FilterState>(STORAGE_KEYS.filters, DEFAULT_FILTERS),
-  );
+  const [filters, setFilters] = useState<FilterState>(() => ({
+    ...DEFAULT_FILTERS,
+    ...readJsonStorage<Partial<FilterState>>(STORAGE_KEYS.filters, DEFAULT_FILTERS),
+  }));
 
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(() => {
     const arr = readJsonStorage<string[]>(STORAGE_KEYS.bookmarks, []);
@@ -236,9 +238,13 @@ export function App({ initialMarkdown }: { initialMarkdown?: string }) {
         return false;
       }
 
-      if (filters.status !== 'all') {
-        const st = getDeadlineStatus(conf.paperDeadline.timestampMs, nowMs);
-        if (st !== filters.status) return false;
+      const st = getDeadlineStatus(conf.paperDeadline.timestampMs, nowMs);
+      if (filters.hideExpired && filters.status !== 'expired' && st === 'expired') {
+        return false;
+      }
+
+      if (filters.status !== 'all' && st !== filters.status) {
+        return false;
       }
 
       if (filters.researchAreas.length > 0) {

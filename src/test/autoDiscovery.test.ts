@@ -5,7 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { evaluateGate, writeGateTimestamp } from '../../scripts/check-update-gate.mjs';
 import { deduplicateCandidates, runDiscoveryAndUpdate } from '../../scripts/discover-and-update.mjs';
 import { syncCfpDatabaseFile } from '../../scripts/lib/cfpSync.mjs';
-import { updateMarkdownWithDiscoveries } from '../../scripts/lib/markdownUpdater.mjs';
+import {
+  extractVerifiedPaperDeadlinesFromCfp,
+  pruneExpiredFromMarkdown,
+  updateMarkdownWithDiscoveries,
+} from '../../scripts/lib/markdownUpdater.mjs';
 import { convertFeedDeadlineToGmt7 } from '../../scripts/lib/timezoneHelper.mjs';
 import { parseConferenceMarkdown } from '../utils/markdownParser';
 
@@ -235,5 +239,48 @@ describe('Automated Discovery, Verification, and 72h Gate', () => {
     const badPath = path.join(tmpDir, 'bad.ts');
     fs.writeFileSync(badPath, 'export const CFP_DATABASE = {};', 'utf-8');
     expect(() => syncCfpDatabaseFile(badPath, [], '2026-11-29')).toThrow();
+  });
+
+  it('automatically prunes expired conferences, empty sections, and stale warnings', () => {
+    const sampleMd = `
+# 11/2026
+| STT | Conference | ICORE 2026 | Research Topics | Abstract | Paper | Conference 2027 |
+|---|---|---|---|---|---|---|
+| 1 | **OldConf** | **A** | Distributed Systems | 25/11/2026 | **02/12/2026** | 22–25/06 |
+
+# 12/2026
+| Deadline | Conference | Rank | Research | Type |
+|---|---|---|---|---|
+| **08/12** | **OSDI** | A* | AI Systems | Main paper |
+| **15/12** | **ETS** | B | Optimization | Main paper |
+
+## Warming:
+1. OSDI: Deadline already passed
+2. ETS: Keep this warning
+
+| STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|---|
+| 1 | **ICML** | A* | Inference Optimization | 15/01 | **23/01** | 31/07–06/08 |
+`;
+    const verifiedMap = extractVerifiedPaperDeadlinesFromCfp(REAL_CFP);
+    // Simulate 2026-12-14 21:00 GMT+7
+    const nowMs = Date.UTC(2026, 11, 14, 14, 0, 0);
+    const pruned = pruneExpiredFromMarkdown(sampleMd, {
+      nowMs,
+      verifiedDeadlinesByKey: verifiedMap,
+    });
+
+    expect(pruned.removed.map((r: { name: string }) => r.name)).toEqual([
+      'OldConf',
+      'OSDI',
+    ]);
+    // Empty # 11/2026 section and stale OSDI warning are cleanly removed
+    expect(pruned.markdown).not.toContain('# 11/2026');
+    expect(pruned.markdown).not.toContain('OldConf');
+    expect(pruned.markdown).not.toContain('OSDI: Deadline already passed');
+    // Upcoming ETS and ICML remain intact
+    expect(pruned.markdown).toContain('ETS');
+    expect(pruned.markdown).toContain('ICML');
+    expect(pruned.markdown).toContain('1. ETS: Keep this warning');
   });
 });

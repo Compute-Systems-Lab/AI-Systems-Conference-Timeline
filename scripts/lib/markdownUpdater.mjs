@@ -53,6 +53,280 @@ function extractShortOrFullDate(raw, sectionMonth, sectionYear) {
 }
 
 /**
+ * Reads `verifiedPaperOriginal` blocks from `cfpDatabase.ts` so pruning uses
+ * exact official timezone timestamps (e.g. OSDI 17:59 EST, ISCA 23:59 AoE).
+ */
+export function extractVerifiedPaperDeadlinesFromCfp(cfpSource) {
+  const map = new Map();
+  if (!cfpSource) return map;
+  const entryRe =
+    /key:\s*'([^']+)'[\s\S]*?(?=verifiedPaperOriginal:\s*\{|\n\s{2}(?:'[^']+'|[a-z0-9_]+):\s*\{|\n\};)/g;
+  let em;
+  while ((em = entryRe.exec(cfpSource)) !== null) {
+    const key = em[1].toLowerCase();
+    const slice = cfpSource.slice(em.index, em.index + 900);
+    const vMatch = slice.match(
+      /verifiedPaperOriginal:\s*\{\s*year:\s*(\d+),\s*month:\s*(\d+),\s*day:\s*(\d+),\s*hour:\s*(\d+),\s*minute:\s*(\d+),\s*offsetMinutes:\s*(-?\d+)/,
+    );
+    if (vMatch) {
+      const year = Number(vMatch[1]);
+      const month = Number(vMatch[2]);
+      const day = Number(vMatch[3]);
+      const hour = Number(vMatch[4]);
+      const minute = Number(vMatch[5]);
+      const offsetMinutes = Number(vMatch[6]);
+      const utcMs =
+        Date.UTC(year, month - 1, day, hour, minute, 0, 0) -
+        offsetMinutes * 60_000;
+      map.set(key, { year, month, day, utcMs });
+    }
+  }
+  return map;
+}
+
+function computeRowPaperUtcMs(confKey, paperDate, verifiedDeadlinesByKey) {
+  if (!paperDate) return null;
+  const verified = verifiedDeadlinesByKey?.get(confKey);
+  if (verified) {
+    const rowMs = Date.UTC(paperDate.year, paperDate.month - 1, paperDate.day);
+    const verDateMs = Date.UTC(verified.year, verified.month - 1, verified.day);
+    if (Math.abs(rowMs - verDateMs) <= 45 * 86_400_000) {
+      return verified.utcMs;
+    }
+  }
+  // Default: EOD 23:59 GMT+7
+  return Date.UTC(paperDate.year, paperDate.month - 1, paperDate.day, 23, 59, 0, 0) - 7 * 3_600_000;
+}
+
+/**
+ * Automatically removes conferences whose full-paper deadline has passed (`paperUtcMs < nowMs`),
+ * cleans up empty tables/month headings, and prunes stale warning items for removed conferences.
+ */
+export function pruneExpiredFromMarkdown(markdown, options = {}) {
+  const { nowMs = Date.now(), verifiedDeadlinesByKey = new Map() } = options;
+  const lines = markdown.split('\n');
+  const removed = [];
+  const removedKeys = new Set();
+
+  let sectionMonth = null;
+  let sectionYear = null;
+  let inWarning = false;
+
+  // Pass 1: parse table blocks and filter rows
+  const outBlocks = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (/^#\s+/.test(trimmed) && !/^##/.test(trimmed)) {
+      const m = trimmed.match(/(\d{1,2})\/(\d{4})/);
+      if (m) {
+        sectionMonth = Number(m[1]);
+        sectionYear = Number(m[2]);
+      }
+      inWarning = false;
+      outBlocks.push({ type: 'heading', line });
+      i += 1;
+      continue;
+    }
+
+    if (/^##\s+/.test(trimmed)) {
+      const lower = trimmed.toLowerCase();
+      inWarning = lower.includes('warming') || lower.includes('warning') || lower.includes('note');
+      outBlocks.push({ type: 'subheading', line, isWarning: inWarning });
+      i += 1;
+      continue;
+    }
+
+    // Detect GFM table (header + separator + data rows)
+    if (
+      trimmed.startsWith('|') &&
+      i + 1 < lines.length &&
+      /^\|[\s:|-]+\|/.test(lines[i + 1].trim())
+    ) {
+      inWarning = false;
+      const headerLine = lines[i];
+      const sepLine = lines[i + 1];
+      const headerCells = headerLine
+        .split('|')
+        .slice(1, -1)
+        .map((c) => ({ text: c.trim() }));
+      const roles = parseTableHeaderRoles(headerCells);
+      const confIdx = roles.indexOf('conference');
+      const paperIdx = roles.indexOf('paper');
+      const absIdx = roles.indexOf('abstract');
+      const idxCol = roles.indexOf('index');
+
+      const keptRows = [];
+      let j = i + 2;
+      while (j < lines.length && lines[j].trim().startsWith('|')) {
+        const rowLine = lines[j];
+        const cells = rowLine
+          .split('|')
+          .slice(1, -1)
+          .map((c) => c.trim());
+        const name = confIdx >= 0 ? stripMdDecorations(cells[confIdx] || '') : '';
+        const key = name ? normalizeConferenceKey(name) : '';
+        const absDate =
+          absIdx >= 0
+            ? extractShortOrFullDate(cells[absIdx] || '', sectionMonth, sectionYear)
+            : null;
+        const paperDate =
+          paperIdx >= 0
+            ? extractShortOrFullDate(cells[paperIdx] || '', sectionMonth, sectionYear)
+            : null;
+
+        // Handle year rollover for paperDate using absDate if needed
+        if (paperDate && absDate && paperDate.month < absDate.month && absDate.month >= 11) {
+          paperDate.year = absDate.year + 1;
+        }
+
+        const paperUtcMs = computeRowPaperUtcMs(key, paperDate, verifiedDeadlinesByKey);
+
+        if (confIdx !== -1 && paperUtcMs !== null && paperUtcMs < nowMs) {
+          removed.push({
+            key,
+            name,
+            paperDate: `${pad2(paperDate.day)}/${pad2(paperDate.month)}/${paperDate.year}`,
+            reason: 'Paper submission deadline passed',
+          });
+          removedKeys.add(key);
+        } else {
+          keptRows.push(rowLine);
+        }
+        j += 1;
+      }
+
+      if (keptRows.length > 0) {
+        // Renumber STT column cleanly if present
+        const renumbered =
+          idxCol === 0 && /^\s*\|\s*\d+\s*\|/.test(keptRows[0])
+            ? keptRows.map((rl, rIdx) =>
+                rl.replace(/^(\s*\|\s*)\d+(\s*\|)/, `$1${rIdx + 1}$2`),
+              )
+            : keptRows;
+        outBlocks.push({
+          type: 'table',
+          lines: [headerLine, sepLine, ...renumbered],
+        });
+      } else {
+        outBlocks.push({ type: 'empty-table' });
+      }
+      i = j;
+      continue;
+    }
+
+    if (inWarning && /^\d+\.\s+/.test(trimmed)) {
+      outBlocks.push({ type: 'warning-item', line });
+      i += 1;
+      continue;
+    }
+
+    outBlocks.push({ type: 'other', line });
+    i += 1;
+  }
+
+  // Pass 2: collect still-active conference keys so stale warning items are pruned cleanly
+  const activeKeys = new Set();
+  for (const b of outBlocks) {
+    if (b.type !== 'table') continue;
+    const headerCells = b.lines[0]
+      .split('|')
+      .slice(1, -1)
+      .map((c) => ({ text: c.trim() }));
+    const roles = parseTableHeaderRoles(headerCells);
+    const confIdx = roles.indexOf('conference');
+    if (confIdx === -1) continue;
+    for (let r = 2; r < b.lines.length; r += 1) {
+      const cells = b.lines[r].split('|').slice(1, -1).map((c) => c.trim());
+      const name = stripMdDecorations(cells[confIdx] || '');
+      if (name) activeKeys.add(normalizeConferenceKey(name));
+    }
+  }
+
+  // Pass 3: drop empty `# M/YYYY` headings (whose table became empty) and stale warning items
+  const finalLines = [];
+  let warningNum = 1;
+
+  for (let bIdx = 0; bIdx < outBlocks.length; bIdx += 1) {
+    const block = outBlocks[bIdx];
+
+    if (block.type === 'empty-table') {
+      continue;
+    }
+
+    if (block.type === 'heading') {
+      // Look ahead to check if this `# M/YYYY` heading has any non-empty table before the next heading
+      let hasTable = false;
+      for (let k = bIdx + 1; k < outBlocks.length; k += 1) {
+        if (outBlocks[k].type === 'heading') break;
+        if (outBlocks[k].type === 'table') {
+          hasTable = true;
+          break;
+        }
+      }
+      if (!hasTable) continue;
+      finalLines.push(block.line);
+      continue;
+    }
+
+    if (block.type === 'subheading' && block.isWarning) {
+      // Only keep ## Warming: if at least one active warning item follows
+      let hasActiveWarning = false;
+      for (let k = bIdx + 1; k < outBlocks.length; k += 1) {
+        if (outBlocks[k].type === 'heading' || outBlocks[k].type === 'table') break;
+        if (outBlocks[k].type === 'warning-item') {
+          const itemText = outBlocks[k].line.replace(/^\s*\d+\.\s*/, '');
+          const colonMatch = itemText.match(/^([A-Za-z0-9/_-]+):/);
+          const wKey = colonMatch ? normalizeConferenceKey(colonMatch[1]) : null;
+          if (!wKey || !removedKeys.has(wKey) || activeKeys.has(wKey)) {
+            hasActiveWarning = true;
+            break;
+          }
+        }
+      }
+      if (!hasActiveWarning) continue;
+      warningNum = 1;
+      finalLines.push(block.line);
+      continue;
+    }
+
+    if (block.type === 'warning-item') {
+      const itemText = block.line.replace(/^\s*\d+\.\s*/, '');
+      const colonMatch = itemText.match(/^([A-Za-z0-9/_-]+):/);
+      const wKey = colonMatch ? normalizeConferenceKey(colonMatch[1]) : null;
+      if (wKey && removedKeys.has(wKey) && !activeKeys.has(wKey)) {
+        continue;
+      }
+      finalLines.push(`${warningNum}. ${itemText}`);
+      warningNum += 1;
+      continue;
+    }
+
+    if (block.type === 'table') {
+      finalLines.push(...block.lines);
+      continue;
+    }
+
+    finalLines.push(block.line);
+  }
+
+  const prunedMarkdown =
+    finalLines
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim() + '\n';
+
+  return {
+    markdown: prunedMarkdown,
+    removed,
+    activeKeys,
+  };
+}
+
+/**
  * Indexes all existing conferences in ConferenceTimeline.md by
  * `(normalizedKey, paperYear, paperMonth)` and `(normalizedKey, editionYear, cycle)`.
  */
@@ -84,14 +358,17 @@ export function indexExistingMarkdownConferences(markdown) {
       const confCell = row[confIdx]?.text || '';
       const name = stripMdDecorations(confCell);
       if (!name) continue;
-      const paperDate =
-        paperIdx >= 0
-          ? extractShortOrFullDate(row[paperIdx]?.text || '', sectionMonth, sectionYear)
-          : null;
       const absDate =
         absIdx >= 0
           ? extractShortOrFullDate(row[absIdx]?.text || '', sectionMonth, sectionYear)
           : null;
+      const paperDate =
+        paperIdx >= 0
+          ? extractShortOrFullDate(row[paperIdx]?.text || '', sectionMonth, sectionYear)
+          : null;
+      if (paperDate && absDate && paperDate.month < absDate.month && absDate.month >= 11) {
+        paperDate.year = absDate.year + 1;
+      }
       const rank = rankIdx >= 0 ? stripMdDecorations(row[rankIdx]?.text || '') : '';
       const cycle = subTypeIdx >= 0 ? stripMdDecorations(row[subTypeIdx]?.text || '') : '';
       const linkMatch = confCell.match(/\]\(([^)]+)\)/);
@@ -145,17 +422,12 @@ export function updateMarkdownWithDiscoveries(existingMarkdown, candidates, opti
 
   // Track existing keys so we never duplicate an existing conference in the same month/cycle
   const existingKeysByNameMonth = new Set();
-  const existingKeysByNameYearCycle = new Set();
   const existingByName = new Map();
 
   for (const row of existingRows) {
     if (row.paperDate) {
       existingKeysByNameMonth.add(
         `${row.key}::${row.paperDate.year}-${pad2(row.paperDate.month)}`,
-      );
-      const editionYear = row.paperDate.year === 2026 ? 2027 : row.paperDate.year;
-      existingKeysByNameYearCycle.add(
-        `${row.key}::${editionYear}::${(row.cycle || 'main').toLowerCase()}`,
       );
     }
     const prev = existingByName.get(row.key) ?? [];
@@ -190,9 +462,6 @@ export function updateMarkdownWithDiscoveries(existingMarkdown, candidates, opti
     ? indexExistingMarkdownConferences(prevAutoSection)
     : [];
 
-  // Separate candidates into:
-  // 1) matches against manually curated rows (check for verified deadline extensions)
-  // 2) genuinely new conferences/cycles not in baseMarkdown
   const baseRows = indexExistingMarkdownConferences(baseMarkdown);
   const baseMonthKeys = new Set();
   const baseRowsByKey = new Map();
@@ -243,7 +512,6 @@ export function updateMarkdownWithDiscoveries(existingMarkdown, candidates, opti
       const deltaDays = Math.round((candMs - rowMs) / 86_400_000);
 
       // Only apply an extension (> 1 day later and <= 45 days, and conference is still in future)
-      // and NEVER overwrite if candidate has unverified rank/url or date moved backward
       if (
         deltaDays >= 2 &&
         deltaDays <= 45 &&
@@ -255,7 +523,6 @@ export function updateMarkdownWithDiscoveries(existingMarkdown, candidates, opti
         const newDdMm = `${pad2(paperGmt7.day)}/${pad2(paperGmt7.month)}`;
         const newFull = `${newDdMm}/${paperGmt7.year}`;
 
-        // Update matching row in baseMarkdown safely
         const lines = baseMarkdown.split('\n');
         let lineChanged = false;
         const nextLines = lines.map((line) => {
@@ -303,9 +570,7 @@ export function updateMarkdownWithDiscoveries(existingMarkdown, candidates, opti
       continue;
     }
 
-    // Deduplicate among newly discovered entries by (key, monthKey) when dates
-    // are within ±2 days (avoids duplicate rows when one feed labels "Round 2"
-    // and another labels "Main" for the same deadline).
+    // Deduplicate among newly discovered entries by (key, monthKey) within ±2 days
     const dedupNewKey = `${monthKey}::${(cand.cycle || 'main').toLowerCase()}`;
     const sameMonthDup = newEntries.some((e) => {
       if (!e._dedupKey.startsWith(`${monthKey}::`)) return false;
@@ -337,13 +602,11 @@ export function updateMarkdownWithDiscoveries(existingMarkdown, candidates, opti
     );
     if (alreadyInNew || baseMonthKeys.has(monthKey)) continue;
 
-    // Reconstruct raw row representation from previous auto section
     const utcMs = Date.UTC(pYear, pMonth - 1, pDay, 18, 59, 0) - 7 * 3_600_000;
     const absDateStr = prevRow.absDate
       ? `${pad2(prevRow.absDate.day)}/${pad2(prevRow.absDate.month)}/${prevRow.absDate.year}`
       : null;
 
-    // Extract original topic & confDates text from prevAutoSection line
     const matchedLine = prevAutoSection
       .split('\n')
       .find(
@@ -385,10 +648,8 @@ export function updateMarkdownWithDiscoveries(existingMarkdown, candidates, opti
     });
   }
 
-  // Sort new entries chronologically by paperDeadline.utcMs
   newEntries.sort((a, b) => a.paperDeadline.utcMs - b.paperDeadline.utcMs);
 
-  // Group new entries by `# M/YYYY`
   const byMonthSection = new Map();
   for (const item of newEntries) {
     const secKey = `${item.paperDeadline.gmt7.month}/${item.paperDeadline.gmt7.year}`;
@@ -396,7 +657,11 @@ export function updateMarkdownWithDiscoveries(existingMarkdown, candidates, opti
     list.push(item);
     byMonthSection.set(secKey, list);
 
-    if (!existingKeysByNameMonth.has(`${normalizeConferenceKey(item.name)}::${item.paperDeadline.gmt7.year}-${pad2(item.paperDeadline.gmt7.month)}`)) {
+    if (
+      !existingKeysByNameMonth.has(
+        `${normalizeConferenceKey(item.name)}::${item.paperDeadline.gmt7.year}-${pad2(item.paperDeadline.gmt7.month)}`,
+      )
+    ) {
       added.push({
         key: normalizeConferenceKey(item.name),
         name: item.displayName,

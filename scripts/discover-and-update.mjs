@@ -2,7 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { syncCfpDatabaseFile } from './lib/cfpSync.mjs';
-import { updateMarkdownWithDiscoveries } from './lib/markdownUpdater.mjs';
+import {
+  extractVerifiedPaperDeadlinesFromCfp,
+  pruneExpiredFromMarkdown,
+  updateMarkdownWithDiscoveries,
+} from './lib/markdownUpdater.mjs';
 import { verifyOfficialCfp } from './lib/robotsAndVerify.mjs';
 import {
   fetchCcfddlDeadlines,
@@ -27,6 +31,7 @@ function parseCliArgs(argv) {
   const args = {
     dryRun: false,
     skipCfpVerify: false,
+    pruneExpired: true,
     fixturePath: null,
     minCutoffIso: null,
     maxHorizonDays: 365,
@@ -34,6 +39,7 @@ function parseCliArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--dry-run') args.dryRun = true;
     else if (argv[i] === '--skip-cfp-verify') args.skipCfpVerify = true;
+    else if (argv[i] === '--no-prune') args.pruneExpired = false;
     else if (argv[i] === '--fixture' && argv[i + 1]) {
       args.fixturePath = path.resolve(argv[i + 1]);
       i += 1;
@@ -163,11 +169,25 @@ export async function runDiscoveryAndUpdate(options = {}) {
   const deduplicated = deduplicateCandidates(relevant);
 
   const existingMd = fs.readFileSync(options.mdPath ?? MD_PATH, 'utf-8');
+  const cfpContent = fs.existsSync(options.cfpPath ?? CFP_PATH)
+    ? fs.readFileSync(options.cfpPath ?? CFP_PATH, 'utf-8')
+    : '';
+  const verifiedDeadlinesByKey = extractVerifiedPaperDeadlinesFromCfp(cfpContent);
+
+  // Step 1: Automatically remove expired conferences if enabled (default: true)
+  const pruneResult =
+    options.pruneExpired !== false
+      ? pruneExpiredFromMarkdown(existingMd, { nowMs, verifiedDeadlinesByKey })
+      : { markdown: existingMd, removed: [], activeKeys: new Set() };
+
   for (const cand of deduplicated) {
     cand.verifiedUrlOk = Boolean(cand.homepageUrl);
   }
 
-  const mdResult = updateMarkdownWithDiscoveries(existingMd, deduplicated, { nowMs });
+  // Step 2: Merge newly discovered conferences & verified deadline extensions
+  const mdResult = updateMarkdownWithDiscoveries(pruneResult.markdown, deduplicated, {
+    nowMs,
+  });
 
   // Verify official CFP pages only for newly discovered/active candidates
   // (skip reconstructed previous-auto rows that already exist in cfpDatabase.ts)
@@ -219,6 +239,7 @@ export async function runDiscoveryAndUpdate(options = {}) {
       lastDiff: {
         added: mdResult.added,
         updated: mdResult.updated,
+        removed: pruneResult.removed,
         preservedCount: mdResult.preserved.length,
         cfpSyncedKeys: cfpResult.syncedKeys,
         dataChanged,
@@ -244,6 +265,7 @@ export async function runDiscoveryAndUpdate(options = {}) {
     totalDeduplicated: deduplicated.length,
     added: mdResult.added,
     updated: mdResult.updated,
+    removed: pruneResult.removed,
     preservedCount: mdResult.preserved.length,
     cfpSyncedKeys: cfpResult.syncedKeys,
   };
@@ -259,6 +281,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   runDiscoveryAndUpdate({
     dryRun: cli.dryRun,
     skipCfpVerify: cli.skipCfpVerify,
+    pruneExpired: cli.pruneExpired,
     fixtureCandidates,
     minCutoffIso: cli.minCutoffIso,
     maxHorizonDays: cli.maxHorizonDays,
