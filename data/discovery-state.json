@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastCheckAt": "2026-12-14T14:48:42.657Z",
-  "lastSuccessfulUpdateAt": "2026-12-14T14:48:42.657Z",
+  "lastCheckAt": "2026-12-18T07:42:13.090Z",
+  "lastSuccessfulUpdateAt": "2026-12-18T07:42:13.090Z",
   "sourceReports": [
     {
       "name": "CCFDDL (ccf-deadlines)",
-      "count": 1387,
+      "count": 1392,
       "status": "ok"
     },
     {
@@ -28,125 +28,21 @@
   "lastDiff": {
     "added": [
       {
-        "key": "ecml-pkdd",
-        "name": "ECML-PKDD",
+        "key": "uai",
+        "name": "UAI",
         "year": 2027,
         "cycle": "Main",
         "rank": "A",
-        "paperGmt7": "13/03/2027 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml"
+        "paperGmt7": "27/02/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/uai.yml"
       }
     ],
-    "updated": [
-      {
-        "key": "ets",
-        "name": "ETS",
-        "year": 2027,
-        "reason": "Deadline extended from 15/12/2026 to 23/12/2026 (GMT+7)",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/ets.yml"
-      }
-    ],
+    "updated": [],
     "removed": [
       {
-        "key": "ccgrid",
-        "name": "CCGrid",
-        "paperDate": "09/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "dsn",
-        "name": "DSN",
-        "paperDate": "02/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "middleware",
-        "name": "Middleware",
-        "paperDate": "04/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "conext",
-        "name": "CoNEXT",
-        "paperDate": "04/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "mobisys",
-        "name": "MobiSys",
-        "paperDate": "04/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "cpaior",
-        "name": "CPAIOR",
-        "paperDate": "07/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "ccgrid",
-        "name": "CCGrid",
-        "paperDate": "09/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "dsn",
-        "name": "DSN",
-        "paperDate": "02/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "middleware",
-        "name": "Middleware",
-        "paperDate": "04/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "conext",
-        "name": "CoNEXT",
-        "paperDate": "04/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "mobisys",
-        "name": "MobiSys",
-        "paperDate": "04/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "cpaior",
-        "name": "CPAIOR",
-        "paperDate": "07/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "ics",
-        "name": "ICS",
-        "paperDate": "07/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "osdi",
-        "name": "OSDI",
-        "paperDate": "08/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "aamas",
-        "name": "AAMAS",
-        "paperDate": "11/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "isca",
-        "name": "ISCA",
-        "paperDate": "13/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "sigmod",
-        "name": "SIGMOD",
-        "paperDate": "11/12/2026",
+        "key": "icaps",
+        "name": "ICAPS",
+        "paperDate": "14/12/2026",
         "reason": "Paper submission deadline passed"
       }
     ],
@@ -160,6 +56,7 @@
       "kdd",
       "mdm",
       "sigcomm",
+      "uai",
       "ase",
       "ecml-pkdd",
       "fast",
