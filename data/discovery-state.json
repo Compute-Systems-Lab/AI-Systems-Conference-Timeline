@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastCheckAt": "2026-12-18T07:42:13.090Z",
-  "lastSuccessfulUpdateAt": "2026-12-18T07:42:13.090Z",
+  "lastCheckAt": "2026-12-21T08:20:43.908Z",
+  "lastSuccessfulUpdateAt": "2026-12-21T08:20:43.908Z",
   "sourceReports": [
     {
       "name": "CCFDDL (ccf-deadlines)",
-      "count": 1392,
+      "count": 1395,
       "status": "ok"
     },
     {
@@ -28,21 +28,30 @@
   "lastDiff": {
     "added": [
       {
-        "key": "uai",
-        "name": "UAI",
-        "year": 2027,
+        "key": "sigmod",
+        "name": "SIGMOD",
+        "year": 2028,
         "cycle": "Main",
-        "rank": "A",
-        "paperGmt7": "27/02/2027 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/uai.yml"
+        "rank": "A*",
+        "paperGmt7": "03/06/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
+      },
+      {
+        "key": "sigmod",
+        "name": "SIGMOD",
+        "year": 2028,
+        "cycle": "Main",
+        "rank": "A*",
+        "paperGmt7": "09/12/2027 · 18:59 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
       }
     ],
     "updated": [],
     "removed": [
       {
-        "key": "icaps",
-        "name": "ICAPS",
-        "paperDate": "14/12/2026",
+        "key": "ispass",
+        "name": "ISPASS",
+        "paperDate": "19/12/2026",
         "reason": "Paper submission deadline passed"
       }
     ],
