@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastCheckAt": "2026-12-21T08:20:43.908Z",
-  "lastSuccessfulUpdateAt": "2026-12-21T08:20:43.908Z",
+  "lastCheckAt": "2026-12-24T08:13:58.350Z",
+  "lastSuccessfulUpdateAt": "2026-12-24T08:13:58.350Z",
   "sourceReports": [
     {
       "name": "CCFDDL (ccf-deadlines)",
-      "count": 1395,
+      "count": 1396,
       "status": "ok"
     },
     {
@@ -26,36 +26,17 @@
   ],
   "errors": [],
   "lastDiff": {
-    "added": [
-      {
-        "key": "sigmod",
-        "name": "SIGMOD",
-        "year": 2028,
-        "cycle": "Main",
-        "rank": "A*",
-        "paperGmt7": "03/06/2027 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
-      },
-      {
-        "key": "sigmod",
-        "name": "SIGMOD",
-        "year": 2028,
-        "cycle": "Main",
-        "rank": "A*",
-        "paperGmt7": "09/12/2027 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
-      }
-    ],
+    "added": [],
     "updated": [],
     "removed": [
       {
-        "key": "ispass",
-        "name": "ISPASS",
-        "paperDate": "19/12/2026",
+        "key": "ets",
+        "name": "ETS",
+        "paperDate": "23/12/2026",
         "reason": "Paper submission deadline passed"
       }
     ],
-    "preservedCount": 32,
+    "preservedCount": 31,
     "cfpSyncedKeys": [
       "coling",
       "naacl",

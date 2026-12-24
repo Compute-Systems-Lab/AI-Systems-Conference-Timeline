@@ -1777,7 +1777,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: null,
     guidelinesUrl: 'https://conf.researchr.org/dates/ase-2027',
     officialSources: [{ label: 'ASE Official Website', url: 'https://conf.researchr.org/home/ase-2027' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/ase.yml' }, { label: 'ASE CFP', url: 'https://conf.researchr.org/dates/ase-2027' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'coling': {
     key: 'coling',
@@ -1809,7 +1809,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: 'https://openreview.net/group?id=coling-iccl.org/COLING/2027/ARR_Commitment',
     guidelinesUrl: 'https://2027.coling-iccl.org/calls/main_conference_papers/',
     officialSources: [{ label: 'COLING Official Website', url: 'https://2027.coling-iccl.org/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/coling.yml' }, { label: 'COLING CFP', url: 'https://2027.coling-iccl.org/calls/main_conference_papers/' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'ecml-pkdd': {
     key: 'ecml-pkdd',
@@ -1850,7 +1850,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: null,
     guidelinesUrl: 'https://ecmlpkdd.org/2027/',
     officialSources: [{ label: 'ECML-PKDD Official Website', url: 'https://ecmlpkdd.org/2027/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'fast': {
     key: 'fast',
@@ -1882,7 +1882,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: 'https://fast27fall.usenix.hotcrp.com/',
     guidelinesUrl: 'https://www.usenix.org/conference/fast28/call-for-papers',
     officialSources: [{ label: 'FAST Official Website', url: 'https://www.usenix.org/conference/fast28' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/fast.yml' }, { label: 'FAST CFP', url: 'https://www.usenix.org/conference/fast28/call-for-papers' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'fccm': {
     key: 'fccm',
@@ -1923,7 +1923,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: 'https://fccm27.hotcrp.com/',
     guidelinesUrl: 'https://www.fccm.org/call-for-papers-2027/',
     officialSources: [{ label: 'FCCM Official Website', url: 'https://www.fccm.org/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/fccm.yml' }, { label: 'FCCM CFP', url: 'https://www.fccm.org/call-for-papers-2027/' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'ic2e': {
     key: 'ic2e',
@@ -1964,7 +1964,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: 'https://easychair.org/conferences/?conf=ic2e2023',
     guidelinesUrl: 'https://conferences.computer.org/IC2E/2027/index.html#dates-section',
     officialSources: [{ label: 'IC2E Official Website', url: 'https://conferences.computer.org/IC2E/2027/' }, { label: 'Systems Conference Deadlines (ds-deadlines)', url: 'https://github.com/ds-deadlines/ds-deadlines.github.io' }, { label: 'IC2E CFP', url: 'https://conferences.computer.org/IC2E/2027/index.html#dates-section' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'kdd': {
     key: 'kdd',
@@ -2005,7 +2005,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: 'https://openreview.net/group?id=KDD.org/2027/Research_Track_Cycle_2',
     guidelinesUrl: 'https://kdd2027.kdd.org/research-track-call-for-papers/',
     officialSources: [{ label: 'KDD Official Website', url: 'https://kdd2027.kdd.org/' }, { label: 'Systems Conference Deadlines (ds-deadlines)', url: 'https://github.com/ds-deadlines/ds-deadlines.github.io' }, { label: 'KDD CFP', url: 'https://kdd2027.kdd.org/research-track-call-for-papers/' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'kr': {
     key: 'kr',
@@ -2046,7 +2046,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: null,
     guidelinesUrl: 'https://kr.org/KR2027/',
     officialSources: [{ label: 'KR Official Website', url: 'https://kr.org/KR2027/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/kr.yml' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'mdm': {
     key: 'mdm',
@@ -2078,7 +2078,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: null,
     guidelinesUrl: 'https://mdm2027.github.io/index.html',
     officialSources: [{ label: 'MDM Official Website', url: 'https://mdm2027.github.io/index.html' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/mdm.yml' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'naacl': {
     key: 'naacl',
@@ -2110,7 +2110,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: 'https://openreview.net/group?id=aclweb.org/ACL/ARR/2026',
     guidelinesUrl: 'https://2027.naacl.org/calls/main_conference_papers/',
     officialSources: [{ label: 'NAACL Official Website', url: 'https://2027.naacl.org/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/naacl.yml' }, { label: 'NAACL CFP', url: 'https://2027.naacl.org/calls/main_conference_papers/' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'nossdav': {
     key: 'nossdav',
@@ -2142,7 +2142,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: 'https://nossdav27.hotcrp.com/',
     guidelinesUrl: 'https://nossdav.org/2027/',
     officialSources: [{ label: 'NOSSDAV Official Website', url: 'https://nossdav.org/2027/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/NW/nossdav.yml' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'sc': {
     key: 'sc',
@@ -2183,7 +2183,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: null,
     guidelinesUrl: 'https://sc27.supercomputing.org/',
     officialSources: [{ label: 'SC Official Website', url: 'https://sc27.supercomputing.org/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/sc.yml' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'sigcomm': {
     key: 'sigcomm',
@@ -2215,7 +2215,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: null,
     guidelinesUrl: 'https://conferences.sigcomm.org/sigcomm/2027/',
     officialSources: [{ label: 'SIGCOMM Official Website', url: 'https://conferences.sigcomm.org/sigcomm/2027/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/NW/sigcomm.yml' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'sigmod': {
     key: 'sigmod',
@@ -2256,7 +2256,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: 'https://easychair.org/conferences/?conf=pods2028',
     guidelinesUrl: 'https://2028.sigmod.org/calls/dates/',
     officialSources: [{ label: 'SIGMOD Official Website', url: 'https://2028.sigmod.org/calls/pods-research/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml' }, { label: 'SIGMOD CFP', url: 'https://2028.sigmod.org/calls/dates/' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   'uai': {
     key: 'uai',
@@ -2288,7 +2288,7 @@ export const CFP_DATABASE: Record<string, VerifiedCfpEntry> = {
     submissionPortalUrl: null,
     guidelinesUrl: 'https://www.auai.org/uai2027/important_dates',
     officialSources: [{ label: 'UAI Official Website', url: 'https://www.auai.org/uai2027/' }, { label: 'CCFDDL (ccf-deadlines)', url: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/uai.yml' }, { label: 'UAI CFP', url: 'https://www.auai.org/uai2027/important_dates' }],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-24',
   },
   // END AUTO-DISCOVERED ENTRIES
 };

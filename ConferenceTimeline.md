@@ -1,7 +1,4 @@
 # 12/2026
-| Deadline | Conference | Rank | Hướng nghiên cứu | Loại submission |
-|---|---|---|---|---|
-| **23/12** | ETS | B | Hardware Testing, Optimization | Main paper |
 
 ## Warming:
 1. NAACL: 24/12 is commitment after ARR review, not new submission in ARR
@@ -58,63 +55,63 @@
 # 12/2026
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 32 | [**COLING**](https://2027.coling-iccl.org/) | B | LLM Serving | — | **24/12/2026** | May 9-14 (in-person) and 6-7 (virtual), 2027 |
-| 33 | [**NAACL**](https://2027.naacl.org/) | A | LLM Serving | — | **24/12/2026** | June 1-5, 2027 |
+| 31 | [**COLING**](https://2027.coling-iccl.org/) | B | LLM Serving | — | **24/12/2026** | May 9-14 (in-person) and 6-7 (virtual), 2027 |
+| 32 | [**NAACL**](https://2027.naacl.org/) | A | LLM Serving | — | **24/12/2026** | June 1-5, 2027 |
 
 # 1/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 34 | [**NOSSDAV**](https://nossdav.org/2027/) | B | Distributed Systems | — | **12/01/2027** | April 2, 2027 |
-| 35 | [**SIGMOD**](https://2028.sigmod.org/) | A* | Inference Optimization, RAG | 11/01/2027 | **18/01/2027** | June 17-23, 2028 |
-| 36 | [**FCCM**](https://www.fccm.org/) | B | GPU Kernels | 11/01/2027 | **18/01/2027** | May 10-11, 2027 |
-| 37 | [**KDD**](https://kdd2027.kdd.org/) | A* | DB | 19/01/2027 | **26/01/2027** | August 1-5, 2027 |
-| 38 | [**MDM**](https://mdm2027.github.io/index.html) | B | RAG | — | **26/01/2027** | June 28 - July 1, 2027 |
+| 33 | [**NOSSDAV**](https://nossdav.org/2027/) | B | Distributed Systems | — | **12/01/2027** | April 2, 2027 |
+| 34 | [**SIGMOD**](https://2028.sigmod.org/) | A* | Inference Optimization, RAG | 11/01/2027 | **18/01/2027** | June 17-23, 2028 |
+| 35 | [**FCCM**](https://www.fccm.org/) | B | GPU Kernels | 11/01/2027 | **18/01/2027** | May 10-11, 2027 |
+| 36 | [**KDD**](https://kdd2027.kdd.org/) | A* | DB | 19/01/2027 | **26/01/2027** | August 1-5, 2027 |
+| 37 | [**MDM**](https://mdm2027.github.io/index.html) | B | RAG | — | **26/01/2027** | June 28 - July 1, 2027 |
 
 # 2/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 39 | [**SIGCOMM**](https://conferences.sigcomm.org/sigcomm/2027/) | A* | Distributed Systems | — | **03/02/2027** | August 8 - 12, 2027 |
-| 40 | [**UAI**](https://www.auai.org/uai2027/) | A | AI | — | **27/02/2027** | August 17-19, 2027 |
+| 38 | [**SIGCOMM**](https://conferences.sigcomm.org/sigcomm/2027/) | A* | Distributed Systems | — | **03/02/2027** | August 8 - 12, 2027 |
+| 39 | [**UAI**](https://www.auai.org/uai2027/) | A | AI | — | **27/02/2027** | August 17-19, 2027 |
 
 # 3/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 41 | [**ASE**](https://conf.researchr.org/home/ase-2027) | A* | SE | 05/03/2027 | **11/03/2027** | October 24-28, 2027 |
-| 42 | [**ECML-PKDD**](https://ecmlpkdd.org/2027/) | A | Reasoning, RAG | 06/03/2027 | **13/03/2027** | August 30 - September 3, 2027 |
-| 43 | [**FAST**](https://www.usenix.org/conference/fast28) | A | Distributed Systems | — | **17/03/2027** | February 28-March 1, 2028 |
+| 40 | [**ASE**](https://conf.researchr.org/home/ase-2027) | A* | SE | 05/03/2027 | **11/03/2027** | October 24-28, 2027 |
+| 41 | [**ECML-PKDD**](https://ecmlpkdd.org/2027/) | A | Reasoning, RAG | 06/03/2027 | **13/03/2027** | August 30 - September 3, 2027 |
+| 42 | [**FAST**](https://www.usenix.org/conference/fast28) | A | Distributed Systems | — | **17/03/2027** | February 28-March 1, 2028 |
 
 # 4/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 44 | [**SC**](https://sc27.supercomputing.org/) | A | HPC | 26/03/2027 | **02/04/2027** | November 14-19, 2027 |
-| 45 | [**SIGMOD**](https://2028.sigmod.org/) | A* | Inference Optimization, RAG | 11/04/2027 | **18/04/2027** | June 17-23, 2028 |
-| 46 | [**IC2E**](https://conferences.computer.org/IC2E/2027/) | B | Scheduling | 17/04/2027 | **24/04/2027** | September 28-October 1, 2027 |
-| 47 | [**KR**](https://kr.org/KR2027/) | A* | Reasoning | 24/04/2027 | **29/04/2027** | September 21-24, 2027 |
+| 43 | [**SC**](https://sc27.supercomputing.org/) | A | HPC | 26/03/2027 | **02/04/2027** | November 14-19, 2027 |
+| 44 | [**SIGMOD**](https://2028.sigmod.org/) | A* | Inference Optimization, RAG | 11/04/2027 | **18/04/2027** | June 17-23, 2028 |
+| 45 | [**IC2E**](https://conferences.computer.org/IC2E/2027/) | B | Scheduling | 17/04/2027 | **24/04/2027** | September 28-October 1, 2027 |
+| 46 | [**KR**](https://kr.org/KR2027/) | A* | Reasoning | 24/04/2027 | **29/04/2027** | September 21-24, 2027 |
 
 # 6/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 48 | [**SIGMOD**](https://2028.sigmod.org/calls/pods-research/) | A* | Inference Optimization, RAG | 27/05/2027 | **03/06/2027** | June 17-23, 2028 |
-| 49 | [**CoNEXT**](https://conferences.sigcomm.org/co-next/2027/#!/home) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 6-9, 2027 (To be confirmed) |
-| 50 | [**Middleware**](https://middleware-conf.github.io/2027/) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 13-17, 2027 |
+| 47 | [**SIGMOD**](https://2028.sigmod.org/calls/pods-research/) | A* | Inference Optimization, RAG | 27/05/2027 | **03/06/2027** | June 17-23, 2028 |
+| 48 | [**CoNEXT**](https://conferences.sigcomm.org/co-next/2027/#!/home) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 6-9, 2027 (To be confirmed) |
+| 49 | [**Middleware**](https://middleware-conf.github.io/2027/) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 13-17, 2027 |
 
 # 7/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 51 | [**SIGMOD**](https://2028.sigmod.org/) | A* | Inference Optimization, RAG | 11/07/2027 | **18/07/2027** | June 17-23, 2028 |
+| 50 | [**SIGMOD**](https://2028.sigmod.org/) | A* | Inference Optimization, RAG | 11/07/2027 | **18/07/2027** | June 17-23, 2028 |
 
 # 9/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 52 | [**FAST**](https://www.usenix.org/conference/fast28) | A | Distributed Systems | — | **08/09/2027** | February 28-March 1, 2028 |
+| 51 | [**FAST**](https://www.usenix.org/conference/fast28) | A | Distributed Systems | — | **08/09/2027** | February 28-March 1, 2028 |
 
 # 10/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 53 | [**SIGMOD**](https://2028.sigmod.org/) | A* | Inference Optimization, RAG | 11/10/2027 | **18/10/2027** | June 17-23, 2028 |
+| 52 | [**SIGMOD**](https://2028.sigmod.org/) | A* | Inference Optimization, RAG | 11/10/2027 | **18/10/2027** | June 17-23, 2028 |
 
 # 12/2027
 | STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
 |---:|---|:---:|---|---|---|---|
-| 54 | [**SIGMOD**](https://2028.sigmod.org/calls/pods-research/) | A* | Inference Optimization, RAG | 02/12/2027 | **09/12/2027** | June 17-23, 2028 |
+| 53 | [**SIGMOD**](https://2028.sigmod.org/calls/pods-research/) | A* | Inference Optimization, RAG | 02/12/2027 | **09/12/2027** | June 17-23, 2028 |
 <!-- AUTO-DISCOVERED-CONFERENCES-END -->
