@@ -9,11 +9,50 @@ const mdPath = path.resolve(process.cwd(), 'ConferenceTimeline.md');
 const realMarkdown = fs.readFileSync(mdPath, 'utf-8');
 
 describe('Markdown Parser & Timezone Normalization', () => {
-  it('parses all upcoming conferences from ConferenceTimeline.md and merges duplicates', () => {
+  it('parses upcoming conferences from ConferenceTimeline.md cleanly', () => {
     const result = parseConferenceMarkdown(realMarkdown);
-    expect(result.conferences.length).toBeGreaterThanOrEqual(30);
+    expect(result.conferences.length).toBeGreaterThan(0);
     expect(result.sourceInfo.mergedDuplicates).toBeGreaterThanOrEqual(0);
-    expect(result.warnings.length).toBeGreaterThanOrEqual(1);
+    expect(Array.isArray(result.warnings)).toBe(true);
+    for (const conf of result.conferences) {
+      expect(conf.id.trim().length).toBeGreaterThan(0);
+      expect(conf.name.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('merges duplicate conference rows across tables and extracts warning notes', () => {
+    const fixtureMd = `
+# 12/2026
+| Deadline | Conference | Rank | Hướng nghiên cứu | Loại submission |
+|---|---|---|---|---|
+| **24/12** | NAACL | A | NLP, LLM | Commitment |
+
+## Warming:
+1. NAACL: 24/12 is commitment after ARR review, not new submission in ARR
+
+# 6/2027
+| Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Loại submission |
+|---|---|---|---|---|---|
+| **Middleware** | A | Distributed Systems | 29/05/2027 | **05/06/2027** | Summer cycle |
+
+# 6/2027
+| STT | Conference | Rank | Research Topics | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|
+| 1 | [**Middleware**](https://middleware-conf.github.io/2027/) | A | LLM Serving | **05/06/2027** | December 13-17, 2027 |
+`;
+    const result = parseConferenceMarkdown(fixtureMd);
+    expect(result.sourceInfo.mergedDuplicates).toBe(1);
+    expect(result.warnings).toHaveLength(1);
+
+    const naacl = result.conferences.find((c) => c.name === 'NAACL');
+    expect(naacl?.warningNote).toContain('ARR review');
+
+    const middleware = result.conferences.find((c) => c.name === 'Middleware');
+    expect(middleware).toBeDefined();
+    expect(middleware?.topics).toEqual(
+      expect.arrayContaining(['Distributed Systems', 'LLM Serving']),
+    );
+    expect(middleware?.submissionType).toBe('Summer cycle');
   });
 
   it('sorts conferences strictly chronologically by full-paper deadline (GMT+7)', () => {
@@ -87,8 +126,22 @@ describe('Markdown Parser & Timezone Normalization', () => {
   });
 
   it('computes deadline status and generates valid .ics + Google Calendar links', () => {
-    const { conferences } = parseConferenceMarkdown(realMarkdown);
+    const fixtureMd = `
+# 12/2026
+| STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|---|
+| 1 | [**COLING**](https://2027.coling-iccl.org/) | B | LLM Serving | — | **24/12/2026** | May 9-14, 2027 |
+
+# 1/2027
+| STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|---|
+| 1 | [**ICML**](https://icml.cc/Conferences/2027/CallForPapers) | A* | Inference Optimization, Test-Time Compute, Agents | 15/01/2027 | **23/01/2027** | 31/07–06/08 |
+`;
+    const { conferences } = parseConferenceMarkdown(fixtureMd);
     const icml = conferences.find((c) => c.name === 'ICML')!;
+    expect(icml).toBeDefined();
+    expect(icml.requirements.platform).not.toBe('Unverified');
+
     const ics = generateIcsContent([icml]);
     expect(ics).toContain('BEGIN:VCALENDAR');
     expect(ics).toContain('ICML 2027 — Abstract Registration');
@@ -99,9 +152,8 @@ describe('Markdown Parser & Timezone Normalization', () => {
 
     const now = Date.UTC(2027, 0, 18, 0, 0, 0);
     expect(getDeadlineStatus(icml.paperDeadline.timestampMs, now)).toBe('urgent');
-    const coling = conferences.find((c) => c.name === 'COLING');
-    if (coling) {
-      expect(getDeadlineStatus(coling.paperDeadline.timestampMs, now)).toBe('expired');
-    }
+    const coling = conferences.find((c) => c.name === 'COLING')!;
+    expect(coling).toBeDefined();
+    expect(getDeadlineStatus(coling.paperDeadline.timestampMs, now)).toBe('expired');
   });
 });

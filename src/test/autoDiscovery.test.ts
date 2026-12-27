@@ -94,14 +94,14 @@ describe('Automated Discovery, Verification, and 72h Gate', () => {
       [
         {
           sourceName: 'CCFDDL',
-          sourceUrl: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/eurosys.yml',
-          name: 'EuroSys',
-          fullName: 'European Conference on Computer Systems',
+          sourceUrl: 'https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/synthsysconf.yml',
+          name: 'SynthSysConf',
+          fullName: 'Synthetic Systems Conference',
           year: 2028,
           cycle: 'Spring cycle',
           rank: 'A',
           topics: ['Distributed Systems', 'LLM Serving', 'Scheduling'],
-          homepageUrl: 'https://2028.eurosys.org/',
+          homepageUrl: 'https://2028.synthsysconf.org/',
           confDates: 'April 2028',
           paperDeadline: newConfPaper,
           abstractDeadline: newConfAbs,
@@ -112,12 +112,12 @@ describe('Automated Discovery, Verification, and 72h Gate', () => {
     );
 
     expect(res.added).toHaveLength(1);
-    expect(res.added[0].name).toBe('EuroSys');
+    expect(res.added[0].name).toBe('SynthSysConf');
 
     const beforeCount = parseConferenceMarkdown(REAL_MD).conferences.length;
     const parsed = parseConferenceMarkdown(res.markdown);
     expect(parsed.conferences).toHaveLength(beforeCount + 1);
-    expect(parsed.conferences.some((c) => c.name === 'EuroSys')).toBe(true);
+    expect(parsed.conferences.some((c) => c.name === 'SynthSysConf')).toBe(true);
   });
 
   it('runs end-to-end discovery update into temp files and preserves manual CFP entries', async () => {
@@ -129,7 +129,7 @@ describe('Automated Discovery, Verification, and 72h Gate', () => {
     fs.writeFileSync(mdPath, REAL_MD, 'utf-8');
     fs.writeFileSync(cfpPath, REAL_CFP, 'utf-8');
 
-    const eurosysPaper = convertFeedDeadlineToGmt7('2027-05-10 23:59:59', 'AoE');
+    const syntheticPaper = convertFeedDeadlineToGmt7('2027-05-10 23:59:59', 'AoE');
     const summary = await runDiscoveryAndUpdate({
       mdPath,
       cfpPath,
@@ -140,18 +140,18 @@ describe('Automated Discovery, Verification, and 72h Gate', () => {
         {
           sourceName: 'CCFDDL (ccf-deadlines)',
           sourceUrl: 'https://github.com/ccfddl/ccf-deadlines',
-          name: 'SOSP',
-          fullName: 'ACM Symposium on Operating Systems Principles',
+          name: 'FutureOSConf',
+          fullName: 'Future Operating Systems Conference',
           year: 2027,
           cycle: 'Main',
           rank: 'A*',
           tags: ['Distributed Systems', 'Operating Systems'],
           sub: 'DS',
           note: '',
-          homepageUrl: 'https://sigops.org/s/conferences/sosp/2027/',
+          homepageUrl: 'https://example.org/futureosconf/2027/',
           place: 'TBD',
           confDates: 'October 2027',
-          paperDeadline: eurosysPaper,
+          paperDeadline: syntheticPaper,
           abstractDeadline: null,
           notificationDate: null,
         },
@@ -160,13 +160,13 @@ describe('Automated Discovery, Verification, and 72h Gate', () => {
 
     expect(summary.dataChanged).toBe(true);
     expect(summary.added).toHaveLength(1);
-    expect(summary.cfpSyncedKeys).toContain('sosp');
+    expect(summary.cfpSyncedKeys).toContain('futureosconf');
 
     const updatedCfp = fs.readFileSync(cfpPath, 'utf-8');
     // Manual OSDI entry remains completely untouched
     expect(updatedCfp).toContain("key: 'osdi'");
-    // Auto-discovered SOSP entry is synchronized
-    expect(updatedCfp).toContain("key: 'sosp'");
+    // Auto-discovered FutureOSConf entry is synchronized
+    expect(updatedCfp).toContain("key: 'futureosconf'");
 
     // Running a second time with identical data reports dataChanged = false (idempotent!)
     const secondRun = await runDiscoveryAndUpdate({
@@ -179,18 +179,18 @@ describe('Automated Discovery, Verification, and 72h Gate', () => {
         {
           sourceName: 'CCFDDL (ccf-deadlines)',
           sourceUrl: 'https://github.com/ccfddl/ccf-deadlines',
-          name: 'SOSP',
-          fullName: 'ACM Symposium on Operating Systems Principles',
+          name: 'FutureOSConf',
+          fullName: 'Future Operating Systems Conference',
           year: 2027,
           cycle: 'Main',
           rank: 'A*',
           tags: ['Distributed Systems', 'Operating Systems'],
           sub: 'DS',
           note: '',
-          homepageUrl: 'https://sigops.org/s/conferences/sosp/2027/',
+          homepageUrl: 'https://example.org/futureosconf/2027/',
           place: 'TBD',
           confDates: 'October 2027',
-          paperDeadline: eurosysPaper,
+          paperDeadline: syntheticPaper,
           abstractDeadline: null,
           notificationDate: null,
         },
@@ -282,5 +282,17 @@ describe('Automated Discovery, Verification, and 72h Gate', () => {
     expect(pruned.markdown).toContain('ETS');
     expect(pruned.markdown).toContain('ICML');
     expect(pruned.markdown).toContain('1. ETS: Keep this warning');
+
+    // Pruning real ConferenceTimeline.md after Dec 2026 deadlines pass still parses cleanly
+    const prunedReal = pruneExpiredFromMarkdown(REAL_MD, {
+      nowMs: Date.UTC(2026, 11, 28, 0, 0, 0),
+      verifiedDeadlinesByKey: verifiedMap,
+    });
+    const parsedReal = parseConferenceMarkdown(prunedReal.markdown);
+    for (let i = 1; i < parsedReal.conferences.length; i += 1) {
+      const prev = parsedReal.conferences[i - 1].paperDeadline.timestampMs ?? Infinity;
+      const curr = parsedReal.conferences[i].paperDeadline.timestampMs ?? Infinity;
+      expect(prev).toBeLessThanOrEqual(curr);
+    }
   });
 });

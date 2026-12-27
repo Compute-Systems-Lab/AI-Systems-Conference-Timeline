@@ -2,48 +2,79 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
+import { parseConferenceMarkdown } from '../utils/markdownParser';
+import { getDeadlineStatus } from '../utils/timezone';
 
 const mdPath = path.resolve(process.cwd(), 'ConferenceTimeline.md');
 const realMarkdown = fs.readFileSync(mdPath, 'utf-8');
+
+const FIXTURE_MARKDOWN = `
+# 12/2026
+| Deadline | Conference | Rank | Hướng nghiên cứu | Loại submission |
+|---|---|---|---|---|
+| **14/12** | ICAPS | A* | AI Planning, Scheduling | Main paper |
+| **24/12** | NAACL | A | LLM Serving, NLP | Commitment |
+
+## Warming:
+1. NAACL: 24/12 is commitment after ARR review, not new submission in ARR
+
+# 1/2027
+| STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|---|
+| 1 | [**ACL**](https://2027.aclweb.org/calls/main/) | A* | LLM, Agents, NLP, Reasoning | — | **05/01/2027** | 17–22/08 |
+| 2 | [**ICML**](https://icml.cc/Conferences/2027/CallForPapers) | A* | Inference Optimization, Test-Time Compute, Agents | 15/01/2027 | **23/01/2027** | 31/07–06/08 |
+
+# 6/2027
+| STT | Conference | Rank | Research Topics | Abstract (GMT+7) | Paper (GMT+7) | Conference 2027 |
+|---:|---|:---:|---|---|---|---|
+| 1 | [**Middleware**](https://middleware-conf.github.io/2027/) | A | Distributed Systems | 29/05/2027 | **05/06/2027** | December 13-17, 2027 |
+`;
 
 describe('AI Systems Conference Timeline UI', () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.classList.remove('dark');
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-10T05:00:00Z'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('renders alternating timeline cards, month groups, and TODAY marker', () => {
-    render(<App initialMarkdown={realMarkdown} />);
+    render(<App initialMarkdown={FIXTURE_MARKDOWN} />);
 
     expect(screen.getByText('AI Systems Conference Timeline')).toBeInTheDocument();
     expect(screen.getByTestId('today-marker')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'December 2026' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'January 2027' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'June 2027' })).toBeInTheDocument();
 
     const articles = screen.getAllByRole('article');
-    expect(articles.length).toBeGreaterThanOrEqual(30);
+    expect(articles).toHaveLength(5);
     expect(articles[0]).toHaveAttribute('data-side', 'left');
     expect(articles[1]).toHaveAttribute('data-side', 'right');
   });
 
   it('filters by search, rank, and research area', async () => {
     const user = userEvent.setup();
-    render(<App initialMarkdown={realMarkdown} />);
+    render(<App initialMarkdown={FIXTURE_MARKDOWN} />);
 
     await user.click(screen.getByRole('button', { name: 'A*' }));
     await user.click(screen.getByRole('button', { name: 'LLM Serving' }));
 
     const articles = screen.getAllByRole('article');
     expect(articles.length).toBeGreaterThan(0);
-    expect(articles.length).toBeLessThan(35);
+    expect(articles.length).toBeLessThan(5);
     expect(screen.getByText(/^ACL$/)).toBeInTheDocument();
   });
 
   it('toggles between Timeline View and Table View and opens Guidelines modal', async () => {
     const user = userEvent.setup();
-    render(<App initialMarkdown={realMarkdown} />);
+    render(<App initialMarkdown={FIXTURE_MARKDOWN} />);
 
     await user.click(screen.getByRole('button', { name: /Table/i }));
     expect(screen.getByRole('table')).toBeInTheDocument();
@@ -62,7 +93,7 @@ describe('AI Systems Conference Timeline UI', () => {
 
   it('persists bookmarks and theme mode in localStorage', async () => {
     const user = userEvent.setup();
-    render(<App initialMarkdown={realMarkdown} />);
+    render(<App initialMarkdown={FIXTURE_MARKDOWN} />);
 
     const middlewareButtons = screen.getAllByRole('button', {
       name: 'Bookmark Middleware',
@@ -82,7 +113,7 @@ describe('AI Systems Conference Timeline UI', () => {
 
   it('supports uploading custom Markdown via modal', async () => {
     const user = userEvent.setup();
-    render(<App initialMarkdown={realMarkdown} />);
+    render(<App initialMarkdown={FIXTURE_MARKDOWN} />);
 
     await user.click(screen.getByRole('button', { name: /Upload \.md/i }));
     const editor = screen.getByLabelText('Markdown source editor');
@@ -95,5 +126,27 @@ describe('AI Systems Conference Timeline UI', () => {
     await user.click(screen.getByRole('button', { name: /Apply Markdown \(1\)/i }));
     expect(screen.getAllByRole('article')).toHaveLength(1);
     expect(screen.getByText('TinyConf')).toBeInTheDocument();
+  });
+
+  it('renders real ConferenceTimeline.md without errors', () => {
+    vi.useRealTimers();
+    const now = Date.now();
+    const expectedUpcomingCount = parseConferenceMarkdown(realMarkdown).conferences.filter(
+      (c) => getDeadlineStatus(c.paperDeadline.timestampMs, now) !== 'expired',
+    ).length;
+
+    render(<App initialMarkdown={realMarkdown} />);
+
+    expect(screen.getByText('AI Systems Conference Timeline')).toBeInTheDocument();
+    expect(screen.getByTestId('today-marker')).toBeInTheDocument();
+
+    if (expectedUpcomingCount > 0) {
+      const articles = screen.getAllByRole('article');
+      expect(articles).toHaveLength(expectedUpcomingCount);
+      if (expectedUpcomingCount >= 2) {
+        expect(articles[0]).toHaveAttribute('data-side', 'left');
+        expect(articles[1]).toHaveAttribute('data-side', 'right');
+      }
+    }
   });
 });
