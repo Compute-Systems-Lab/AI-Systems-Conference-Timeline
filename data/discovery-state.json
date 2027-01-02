@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastCheckAt": "2026-12-30T08:56:44.146Z",
-  "lastSuccessfulUpdateAt": "2026-12-30T08:56:44.146Z",
+  "lastCheckAt": "2027-01-02T08:45:22.106Z",
+  "lastSuccessfulUpdateAt": "2027-01-02T08:45:22.106Z",
   "sourceReports": [
     {
       "name": "CCFDDL (ccf-deadlines)",
-      "count": 1400,
+      "count": 1403,
       "status": "ok"
     },
     {
@@ -28,31 +28,34 @@
   "lastDiff": {
     "added": [
       {
-        "key": "emnlp",
-        "name": "EMNLP",
+        "key": "vldb",
+        "name": "VLDB",
         "year": 2027,
         "cycle": "Main",
         "rank": "A*",
-        "paperGmt7": "06/04/2027 · 18:59 GMT+7",
-        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/emnlp.yml"
+        "paperGmt7": "02/02/2027 · 08:00 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/vldb.yml"
+      },
+      {
+        "key": "vldb",
+        "name": "VLDB",
+        "year": 2027,
+        "cycle": "Main",
+        "rank": "A*",
+        "paperGmt7": "02/03/2027 · 08:00 GMT+7",
+        "sourceUrl": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/vldb.yml"
       }
     ],
     "updated": [],
     "removed": [
       {
-        "key": "coling",
-        "name": "COLING",
-        "paperDate": "24/12/2026",
-        "reason": "Paper submission deadline passed"
-      },
-      {
-        "key": "naacl",
-        "name": "NAACL",
-        "paperDate": "24/12/2026",
+        "key": "vldb",
+        "name": "VLDB",
+        "paperDate": "02/01/2027",
         "reason": "Paper submission deadline passed"
       }
     ],
-    "preservedCount": 31,
+    "preservedCount": 28,
     "cfpSyncedKeys": [
       "nossdav",
       "sigmod",
